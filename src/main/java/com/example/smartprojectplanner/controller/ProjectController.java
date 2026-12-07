@@ -1,3 +1,5 @@
+package com.example.smartprojectplanner.controller;
+
 import com.example.smartprojectplanner.model.Project;
 import com.example.smartprojectplanner.service.ProjectService;
 
@@ -85,4 +87,4 @@ import org.springframework.web.bind.annotation.*;
         }
     }
 
-}
+
