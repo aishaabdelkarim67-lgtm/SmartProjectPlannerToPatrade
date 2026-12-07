@@ -1,11 +1,13 @@
-package model;
+package com.example.smartprojectplanner.model;
 
 public class SubTask {
     private int id;
     private String name;
     private int taskId;
 
+public SubTask(){
 
+}
     public SubTask(int id, String name, int taskId) {
         this.id = id;
         this.name = name;
