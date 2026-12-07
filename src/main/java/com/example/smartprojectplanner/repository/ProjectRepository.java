@@ -29,9 +29,9 @@ public class ProjectRepository {
             project.setStartDate(startDate.toLocalDate());
         }
 
-        Date endDate = rs.getDate("end_date");
-        if (endDate != null) {
-            project.setEndDate(endDate.toLocalDate());
+        Date deadline = rs.getDate("deadline");
+        if (deadline != null) {
+            project.setDeadline(deadline.toLocalDate());
         }
 
         project.setStatus(rs.getString("status"));
@@ -42,7 +42,7 @@ public class ProjectRepository {
     public void save(Project project) {
         String sql = """
                 INSERT INTO projects
-                (name, description, start_date, end_date, status)
+                (name, description, start_date, deadline, status)
                 VALUES (?, ?, ?, ?, ?)
                 """;
 
@@ -51,7 +51,7 @@ public class ProjectRepository {
                 project.getName(),
                 project.getDescription(),
                 project.getStartDate(),
-                project.getEndDate(),
+                project.getDeadline(),
                 project.getStatus()
         );
     }
@@ -79,7 +79,7 @@ public class ProjectRepository {
         String sql = """
                 UPDATE projects
                 SET name = ?, description = ?, start_date = ?,
-                    end_date = ?, status = ?
+                    deadline = ?, status = ?
                 WHERE id = ?
                 """;
 
@@ -88,7 +88,7 @@ public class ProjectRepository {
                 project.getName(),
                 project.getDescription(),
                 project.getStartDate(),
-                project.getEndDate(),
+                project.getDeadline(),
                 project.getStatus(),
                 project.getId()
         );

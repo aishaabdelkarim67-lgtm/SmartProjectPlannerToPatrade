@@ -1,42 +1,52 @@
+
 package com.example.smartprojectplanner.model;
 
 import java.time.LocalDate;
 
 public class Project {
+
     private int id;
     private String name;
     private String description;
     private LocalDate startDate;
-    private LocalDate endDate;
+    private LocalDate deadline;
     private String status;
 
+    // Empty constructor
     public Project() {
     }
-    public Project(String name, String description,LocalDate startDate,LocalDate endDate){
 
-        this.name=name;
-        this.description=description;
-        this.startDate=startDate;
-        this.endDate=endDate;
+    // Constructor
+    public Project(String name, String description,
+                   LocalDate startDate, LocalDate deadline,
+                   String status) {
+
+        this.name = name;
+        this.description = description;
+        this.startDate = startDate;
+        this.deadline = deadline;
         this.status = status;
-
     }
 
-    public int getId(){
+    // ID
+    public int getId() {
         return id;
     }
 
-    public void setId(int id){
+    public void setId(int id) {
         this.id = id;
     }
 
-    public String getName(){
+    // Name
+    public String getName() {
         return name;
     }
+
     public void setName(String name) {
         this.name = name;
     }
 
+    // Description
     public String getDescription() {
         return description;
     }
@@ -45,6 +55,7 @@ public class Project {
         this.description = description;
     }
 
+    // Start date
     public LocalDate getStartDate() {
         return startDate;
     }
@@ -53,14 +64,16 @@ public class Project {
         this.startDate = startDate;
     }
 
-    public LocalDate getEndDate() {
-        return endDate;
+    // Deadline
+    public LocalDate getDeadline() {
+        return deadline;
     }
 
-    public void setEndDate(LocalDate endDate) {
-        this.endDate = endDate;
+    public void setDeadline(LocalDate deadline) {
+        this.deadline = deadline;
     }
 
+    // Status
     public String getStatus() {
         return status;
     }
@@ -69,4 +82,3 @@ public class Project {
         this.status = status;
     }
 }
-
