@@ -18,11 +18,9 @@ public class TaskService {
 
     // Opret opgave
     public void save(Task task) {
-        validateEstimateAndDates(task.getEstimatedHours(),task.getStartDate(), task.getDeadline());
+        validateEstimateAndDates(task.getEstimatedHours(), task.getStartDate(), task.getDeadline());
         taskRepository.save(task);
     }
-
-
 
     // Hent alle opgaver
     public List<Task> findAll() {
@@ -41,6 +39,7 @@ public class TaskService {
 
     // Opdater opgave
     public void update(Task task) {
+        validateEstimateAndDates(task.getEstimatedHours(), task.getStartDate(), task.getDeadline());
         taskRepository.update(task);
     }
 
@@ -49,16 +48,13 @@ public class TaskService {
         taskRepository.deleteById(id);
     }
 
-    // Dette er til US 6, som afviser negative timer og slutdato før startdato
-    private void validateEstimateAndDates(double estimatedHours, LocalDate startDate, LocalDate deadline) {
+    // US6: afviser negative timer og slutdato før startdato
+    private void validateEstimateAndDates(Double estimatedHours, LocalDate startDate, LocalDate deadline) {
         if (estimatedHours != null && estimatedHours < 0) {
             throw new IllegalArgumentException("Estimerede timer må ikke være negative");
         }
-        {
-            if (startDate != null && deadline != null && deadline.isBefore(startDate)) {
-                throw new IllegalArgumentException("sludatoen må ikke lægge før startdatoen");
-            }
-
+        if (startDate != null && deadline != null && deadline.isBefore(startDate)) {
+            throw new IllegalArgumentException("Slutdatoen må ikke ligge før startdatoen");
         }
     }
 }
