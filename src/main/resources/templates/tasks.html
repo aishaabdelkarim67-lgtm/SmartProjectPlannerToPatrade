@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="da" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Opgaver</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<h1>Opgaver i delprojekt</h1>
+
+<a th:href="@{/subprojects/{id}/tasks/new(id=${subProjectId})}">
+  Opret ny opgave
+</a>
+
+<div class="task"
+     th:each="task : ${tasks}"
+     th:if="${task.parentTaskId == null}">
+
+  <h2 th:text="${task.name}">Opgavens navn</h2>
+
+  <ul class="task-info">
+    <li>Estimerede timer:
+      <span th:text="${task.estimatedHours != null} ? ${task.estimatedHours} + ' t' : '-'"></span>
+    </li>
+    <li>Startdato:
+      <span th:text="${task.startDate != null} ? ${task.startDate} : '-'"></span>
+    </li>
+    <li>Slutdato:
+      <span th:text="${task.deadline != null} ? ${task.deadline} : '-'"></span>
+    </li>
+  </ul>
+
+  <div class="task-actions">
+    <a th:href="@{/subprojects/{id}/tasks/new(id=${subProjectId},parentId=${task.id})}">
+      Tilføj delopgave
+    </a>
+
+    <a th:href="@{/tasks/{id}/edit(id=${task.id})}">
+      Rediger timer og datoer
+    </a>
+
+    <form th:action="@{/tasks/{id}/delete(id=${task.id})}"
+          method="post">
+      <input type="hidden"
+             name="subProjectId"
+             th:value="${subProjectId}">
+      <button type="submit">Slet</button>
+    </form>
+  </div>
+
+  <ul class="subtasks">
+    <li class="subtask"
+        th:each="subtask : ${tasks}"
+        th:if="${subtask.parentTaskId != null and subtask.parentTaskId == task.id}">
+
+      <span class="subtask-name" th:text="${subtask.name}">Delopgave</span>
+
+      <ul class="task-info">
+        <li>Estimerede timer:
+          <span th:text="${subtask.estimatedHours != null} ? ${subtask.estimatedHours} + ' t' : '-'"></span>
+        </li>
+        <li>Startdato:
+          <span th:text="${subtask.startDate != null} ? ${subtask.startDate} : '-'"></span>
+        </li>
+        <li>Slutdato:
+          <span th:text="${subtask.deadline != null} ? ${subtask.deadline} : '-'"></span>
+        </li>
+      </ul>
+
+      <a th:href="@{/tasks/{id}/edit(id=${subtask.id})}">
+        Rediger timer og datoer
+      </a>
+
+    </li>
+  </ul>
+
+</div>
+
+<p th:if="${#lists.isEmpty(tasks)}">
+  Der er ingen opgaver endnu.
+</p>
+
+</body>
+</html>
