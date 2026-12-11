@@ -1,0 +1,41 @@
+
+<!DOCTYPE html>
+<html lang="da" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Opret opgave</title>
+</head>
+<body>
+
+<h1 th:if="${task.parentTaskId == null}">
+  Opret ny opgave
+</h1>
+
+<h1 th:if="${task.parentTaskId != null}">
+  Opret delopgave
+</h1>
+
+<form th:action="@{/subprojects/{id}/tasks(id=${task.subProjectId})}"
+      th:object="${task}"
+      method="post">
+
+  <input type="hidden" th:field="*{parentTaskId}">
+
+  <label for="name">Navn på opgave:</label>
+
+  <input type="text"
+         id="name"
+         th:field="*{name}"
+         placeholder="Indtast opgavens navn"
+         required>
+
+  <button type="submit">Gem</button>
+
+</form>
+
+<a th:href="@{/subprojects/{id}/tasks(id=${task.subProjectId})}">
+  Tilbage til opgaver
+</a>
+
+</body>
+</html>
