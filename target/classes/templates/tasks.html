@@ -1,0 +1,59 @@
+
+<!DOCTYPE html>
+<html lang="da" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Opgaver</title>
+</head>
+<body>
+
+<h1>Opgaver i delprojekt</h1>
+
+<a th:href="@{/subprojects/{id}/tasks/new(id=${subProjectId})}">
+  Opret ny opgave
+</a>
+
+<div th:each="task : ${tasks}"
+     th:if="${task.parentTaskId == null}">
+
+  <h2 th:text="${task.name}">Opgavens navn</h2>
+
+  <a th:href="@{/subprojects/{id}/tasks/new(id=${subProjectId},parentId=${task.id})}">
+    Tilføj delopgave
+  </a>
+
+  <a th:href="@{/tasks/{id}/edit(id=${task.id})}">
+    Rediger
+  </a>
+
+  <form th:action="@{/tasks/{id}/delete(id=${task.id})}"
+        method="post">
+
+    <input type="hidden"
+           name="subProjectId"
+           th:value="${subProjectId}">
+
+    <button type="submit">Slet</button>
+  </form>
+
+  <ul>
+    <li th:each="subtask : ${tasks}"
+        th:if="${subtask.parentTaskId != null and subtask.parentTaskId == task.id}">
+
+      <span th:text="${subtask.name}">Delopgave</span>
+
+      <a th:href="@{/tasks/{id}/edit(id=${subtask.id})}">
+        Rediger
+      </a>
+
+    </li>
+  </ul>
+
+</div>
+
+<p th:if="${#lists.isEmpty(tasks)}">
+  Der er ingen opgaver i dette delprojekt endnu.
+</p>
+
+</body>
+</html>
