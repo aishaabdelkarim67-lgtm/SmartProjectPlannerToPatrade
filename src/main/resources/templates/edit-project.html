@@ -1,26 +1,71 @@
 <!DOCTYPE html>
-<html lang="da">
+<html lang="da" xmlns:th ="http://www.thymrleaf.org">
 <head>
     <meta charset="UTF-8">
     <title>Rediger projekt</title>
+    <style>
+      body{
+          front-family: Arial,sans-serif;
+      }
+      .form-box{
+          width: 400px;
+          margin: 60px auto;
+          padding: 24px;
+          border: 1px solid black;
+          border-radius: 20px;
+      }
+      label{
+          display: block;
+          margin-top:16px;
+      }
+      input{
+          box-sizing: border-box;
+          width: 100%;
+          padding:8px;
+      }
+      .dates{
+          display:flex;
+          gap: 20px;
+      }
+      .dates> div{
+          flex:1;
+      }
+      .buttons{
+          display: flex;
+          justify-content:flex-end;
+          gap: 10px;
+          margin-top: 20px;
+      }
+      button{
+          background-color:#2563eb;
+          color: white;
+          border: none;
+          padding: 8px 20px;
+          border-radius: 5px;
+          cursor: pointer;
+      }
+
+    </style>
 </head>
 <body>
 
+<div class ="form-box">
+
 <h1>Rediger projekt</h1>
 
-<form>
+<form th:action ="@{/project/{id}/edit(id=">
 
 <label>Projektnavn</label>
-<input type="text">
+<input type="text" th: field="*{name}" required>
 
 <label>Status</label>
-<input type ="text">
+<input type ="text" th: field ="*{status}" required>
 
 <label>Startsdato</label>
-<input type="date">
+<input type="date" th: field ="*{startDate" required>
 
 <label>Slutdato</label>
-<input type="date">
+<input type="date" th: field =*{slutD >
 
 
 <button type="submit">Gem</button>
@@ -31,6 +76,6 @@
 
 
 </form>
-
+</div>
 </body>
 </html>

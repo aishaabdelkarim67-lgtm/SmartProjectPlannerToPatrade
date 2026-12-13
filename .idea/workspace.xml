@@ -4,9 +4,13 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="39d52726-1a77-4b57-a1cc-bb469e0b3dcd" name="Changes" comment="Get til edit og delete controller">
+    <list default="true" id="39d52726-1a77-4b57-a1cc-bb469e0b3dcd" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/example/smartprojectplanner/model/Project.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/example/smartprojectplanner/repository/ProjectRepository.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/example/smartprojectplanner/service/ProjectService.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/example/smartprojectplanner/Controller/ProjectController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/example/smartprojectplanner/Controller/ProjectController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/example/smartprojectplanner/Controller/ProjectController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/example/smartprojectplanner/controller/ProjectController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/templates/edit-project.html" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/templates/edit-project.html" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -17,11 +21,15 @@
     <option name="RECENT_TEMPLATES">
       <list>
         <option value="Class" />
-        <option value="HTML File" />
       </list>
     </option>
   </component>
   <component name="Git.Settings">
+    <option name="RECENT_BRANCH_BY_REPOSITORY">
+      <map>
+        <entry key="$PROJECT_DIR$" value="main" />
+      </map>
+    </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
   <component name="GitHubPullRequestSearchHistory">{
@@ -36,6 +44,65 @@
     &quot;accountId&quot;: &quot;bb7aa777-3ba4-4a52-b57c-5ce658f36e38&quot;
   }
 }</component>
+  <component name="NextEditCompletionFeaturesState">
+    <decayedCancelled>
+      <entry key="MS100" value="1.0000000000000004" />
+      <entry key="MS500" value="1.000812751854041" />
+      <entry key="S2" value="1.2277854603876048" />
+      <entry key="S5" value="2.218637090548684" />
+      <entry key="S10" value="3.6913027665490046" />
+      <entry key="S30" value="6.70769257993283" />
+      <entry key="S60" value="9.46813607852948" />
+      <entry key="M2" value="17.0085650488942" />
+      <entry key="M5" value="46.09860202111002" />
+      <entry key="M10" value="79.28056412287214" />
+      <entry key="M15" value="99.41955218252248" />
+      <entry key="M30" value="132.72284068604148" />
+      <entry key="H1" value="161.54533934161083" />
+      <entry key="H2" value="182.51884056700013" />
+      <entry key="H4" value="196.13956750966125" />
+      <entry key="D1" value="211.1965897315656" />
+      <entry key="W1" value="214.4331077765298" />
+    </decayedCancelled>
+    <decayedSelected>
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="3.799482195207277E-114" />
+      <entry key="S2" value="4.4150040532658906E-29" />
+      <entry key="S5" value="4.5521324088007135E-12" />
+      <entry key="S10" value="2.18338076628074E-6" />
+      <entry key="S30" value="0.016566391212166885" />
+      <entry key="S60" value="0.17423452493852257" />
+      <entry key="M2" value="0.5833959462714793" />
+      <entry key="M5" value="1.2486716840755623" />
+      <entry key="M10" value="1.9018823060436847" />
+      <entry key="M15" value="2.5574671760525347" />
+      <entry key="M30" value="4.368516731712602" />
+      <entry key="H1" value="6.573202506144154" />
+      <entry key="H2" value="8.471946427302038" />
+      <entry key="H4" value="9.982048141977398" />
+      <entry key="D1" value="12.277579055981617" />
+      <entry key="W1" value="12.888496420691009" />
+    </decayedSelected>
+    <decayedShown>
+      <entry key="MS100" value="0.7791645796605001" />
+      <entry key="MS500" value="0.9520882682319509" />
+      <entry key="S2" value="1.2124045096808589" />
+      <entry key="S5" value="2.2074187087881767" />
+      <entry key="S10" value="3.6816554522928024" />
+      <entry key="S30" value="6.710598338351652" />
+      <entry key="S60" value="9.602857607779713" />
+      <entry key="M2" value="17.496780565236175" />
+      <entry key="M5" value="47.204806216982796" />
+      <entry key="M10" value="81.05809318313" />
+      <entry key="M15" value="101.87171187828616" />
+      <entry key="M30" value="137.01558720595833" />
+      <entry key="H1" value="168.06784461129055" />
+      <entry key="H2" value="190.96014158950302" />
+      <entry key="H4" value="206.1044842436285" />
+      <entry key="D1" value="223.47097836415548" />
+      <entry key="W1" value="227.3211382540305" />
+    </decayedShown>
+  </component>
   <component name="ProjectColorInfo">{
   &quot;associatedIndex&quot;: 4
 }</component>
@@ -44,28 +111,29 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "DefaultHtmlFileTemplate": "HTML File",
-    "ModuleVcsDetector.initialDetectionPerformed": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
-    "Spring Boot.SmartProjectPlannerApplication.executor": "Run",
-    "codeWithMe.voiceChat.enabledByDefault": "false",
-    "git-widget-placeholder": "feature/us3-rediger-slet-projekt",
-    "kotlin-language-version-configured": "true",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "project.structure.last.edited": "Modules",
-    "project.structure.proportion": "0.0",
-    "project.structure.side.proportion": "0.0",
-    "vue.rearranger.settings.migration": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;Spring Boot.SmartProjectPlannerApplication.executor&quot;: &quot;Run&quot;,
+    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;feature/us3-rediger-slet-projekt&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.jshint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.jshint&quot;: &quot;&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;project.structure.last.edited&quot;: &quot;Modules&quot;,
+    &quot;project.structure.proportion&quot;: &quot;0.0&quot;,
+    &quot;project.structure.side.proportion&quot;: &quot;0.0&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   }
-}]]></component>
+}</component>
   <component name="RunManager">
     <configuration name="SmartProjectPlannerApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
       <module name="SmartProjectPlanner" />
@@ -78,8 +146,7 @@
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
-        <option value="bundled-jdk-30f59d01ecdd-37e91769500f-intellij.indexing.shared.core-IU-261.24374.151" />
-        <option value="bundled-js-predefined-d6986cc7102b-31caf2ab9e3c-JavaScript-IU-261.24374.151" />
+        <option value="bundled-jdk-30f59d01ecdd-20b81b3600b3-intellij.indexing.shared.core-IU-263.8311.190" />
       </set>
     </attachedChunks>
   </component>
@@ -92,31 +159,20 @@
       <updated>1796045318578</updated>
       <workItem from="1796045320111" duration="302000" />
     </task>
-    <task id="LOCAL-00001" summary="Get til edit og delete">
-      <option name="closed" value="true" />
-      <created>1796596829726</created>
-      <option name="number" value="00001" />
-      <option name="presentableId" value="LOCAL-00001" />
-      <option name="project" value="LOCAL" />
-      <updated>1796596829726</updated>
-    </task>
-    <task id="LOCAL-00002" summary="Get til edit og delete controller">
-      <option name="closed" value="true" />
-      <created>1796660660481</created>
-      <option name="number" value="00002" />
-      <option name="presentableId" value="LOCAL-00002" />
-      <option name="project" value="LOCAL" />
-      <updated>1796660660481</updated>
-    </task>
-    <option name="localTasksCounter" value="3" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
   </component>
-  <component name="VcsManagerConfiguration">
-    <MESSAGE value="Get til edit og delete" />
-    <MESSAGE value="Get til edit og delete controller" />
-    <option name="LAST_COMMIT_MESSAGE" value="Get til edit og delete controller" />
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="TAB_STATES">
+      <map>
+        <entry key="MAIN">
+          <value>
+            <State />
+          </value>
+        </entry>
+      </map>
+    </option>
   </component>
 </project>
