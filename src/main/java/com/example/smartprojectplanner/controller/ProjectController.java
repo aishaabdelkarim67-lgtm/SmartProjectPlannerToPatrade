@@ -17,14 +17,6 @@ import org.springframework.web.bind.annotation.*;
             this.projectService = projectService;
         }
 
-        // US2: Show all projects
-        @GetMapping("/projects")
-        public String showProjects(Model model) {
-            model.addAttribute("projects",
-                    projectService.getAllProjects());
-
-            return "projects";
-        }
 
         // US1: Show create project form
         @GetMapping("/projects/create")
@@ -43,17 +35,23 @@ import org.springframework.web.bind.annotation.*;
             return "redirect:/projects";
         }
 
-        // US2: Show project details
-        @GetMapping("/projects/{id}")
-        public String showProjectDetails(
-                @PathVariable int id, Model model) {
+        // US2: Show and search projects
+        @GetMapping("/projects")
+        public String showProjects(@RequestParam(required = false) String search,
+                                   Model model) {
 
-            model.addAttribute("project",
-                    projectService.getProjectById(id));
+            if (search == null || search.isEmpty()) {
+                model.addAttribute("projects",
+                        projectService.getAllProjects());
+            } else {
+                model.addAttribute("projects",
+                        projectService.searchProjects(search));
+            }
 
-            return "project-details";
+            model.addAttribute("search", search);
+
+            return "projects";
         }
-
         // Show edit form
         @GetMapping("/projects/{id}/edit")
         public String showEditForm(

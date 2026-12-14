@@ -61,7 +61,11 @@ public class ProjectRepository {
 
         return jdbcTemplate.query(sql, projectRowMapper);
     }
+    public List<Project> searchByName(String name) {
+        String sql = "SELECT * FROM projects WHERE name LIKE ?";
 
+        return jdbcTemplate.query(sql, projectRowMapper, "%" + name + "%");
+    }
     public Project findById(int id) {
         String sql = "SELECT * FROM projects WHERE id = ?";
 

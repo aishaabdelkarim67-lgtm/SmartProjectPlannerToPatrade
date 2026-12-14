@@ -41,7 +41,10 @@ public class ProjectService {
     public List<Project> getAllProjects() {
         return projectRepository.findAll();
     }
-
+    // US2: Search projects by name
+    public List<Project> searchProjects(String name) {
+        return projectRepository.searchByName(name);
+    }
     // Get one project by ID
     public Project getProjectById(int id) {
         return projectRepository.findById(id);
