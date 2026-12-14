@@ -18,6 +18,21 @@
 
   <h2 th:text="${task.name}">Opgavens navn</h2>
 
+  <p>
+    Estimerede timer:
+    <span th:text="${task.estimatedHours}">0</span> timer
+  </p>
+
+  <p>
+    Startdato:
+    <span th:text="${task.startDate}">Startdato</span>
+  </p>
+
+  <p>
+    Slutdato:
+    <span th:text="${task.deadline}">Slutdato</span>
+  </p>
+
   <a th:href="@{/subprojects/{id}/tasks/new(id=${subProjectId},parentId=${task.id})}">
     Tilføj delopgave
   </a>
@@ -36,11 +51,28 @@
     <button type="submit">Slet</button>
   </form>
 
+  <h3>Delopgaver</h3>
+
   <ul>
     <li th:each="subtask : ${tasks}"
         th:if="${subtask.parentTaskId != null and subtask.parentTaskId == task.id}">
 
-      <span th:text="${subtask.name}">Delopgave</span>
+      <strong th:text="${subtask.name}">Delopgave</strong>
+
+      <p>
+        Estimerede timer:
+        <span th:text="${subtask.estimatedHours}">0</span> timer
+      </p>
+
+      <p>
+        Startdato:
+        <span th:text="${subtask.startDate}">Startdato</span>
+      </p>
+
+      <p>
+        Slutdato:
+        <span th:text="${subtask.deadline}">Slutdato</span>
+      </p>
 
       <a th:href="@{/tasks/{id}/edit(id=${subtask.id})}">
         Rediger
@@ -52,7 +84,7 @@
 </div>
 
 <p th:if="${#lists.isEmpty(tasks)}">
-
+  Der er endnu ikke oprettet nogen opgaver.
 </p>
 
 </body>

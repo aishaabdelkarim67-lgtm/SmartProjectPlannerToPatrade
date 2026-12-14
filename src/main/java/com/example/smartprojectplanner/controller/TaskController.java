@@ -1,4 +1,3 @@
-
 package com.example.smartprojectplanner.controller;
 
 import com.example.smartprojectplanner.model.Task;
@@ -15,6 +14,12 @@ public class TaskController {
     // Constructor til at hente TaskService
     public TaskController(TaskService taskService) {
         this.taskService = taskService;
+    }
+
+    // Viser forsiden med delprojekter
+    @GetMapping("/subprojects")
+    public String showSubprojects(Model model) {
+        return "subprojects";
     }
 
     // Viser alle opgaver under et bestemt delprojekt
