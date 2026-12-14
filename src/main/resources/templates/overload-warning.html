@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="da" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Overbelastning</title>
+</head>
+<body>
+
+<!-- HTML -->
+
+<div class="overload-warning"
+     th:fragment="overloadWarning"
+     th:if="${overloaded}">
+    <h3>⚠ Overbelastning</h3>
+
+    <p th:text="${overloadWarning}">
+        Medarbejderen er overbelastet
+    </p>
+
+    <p>
+        Kapaciteten er overskredet med
+        <span th:text="${overloadHours}"></span> timer.
+    </p>
+
+    <!-- CSS -->
+
+    <style>
+        .overload-warning {
+            background-color: #fee2e2;
+            border: 1px solid #ef4444;
+            border-radius: 10px;
+            padding: 20px;
+            color: #b91c1c;
+            margin-top: 20px;
+        }
+
+        .overload-warning h3 {
+            margin-top: 0;
+            font-size: 18px;
+        }
+
+        .overload-warning p {
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+    </style>
+
+</div>
+
+</body>
+</html>
