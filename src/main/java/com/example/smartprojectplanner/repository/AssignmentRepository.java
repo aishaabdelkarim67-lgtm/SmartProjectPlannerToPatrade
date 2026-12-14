@@ -1,3 +1,5 @@
+
+
 package com.example.smartprojectplanner.repository;
 
 import com.example.smartprojectplanner.model.Assignment;
@@ -52,5 +54,11 @@ public class AssignmentRepository {
     public List<Assignment> findByEmployeeId(int employeeId) {
         String sql = "SELECT * FROM assignment WHERE employee_id = ?";
         return jdbcTemplate.query(sql, assignmentRowMapper, employeeId);
+    }
+
+    // Hent alle tildelinger
+    public List<Assignment> findAll() {
+        String sql = "SELECT * FROM assignment";
+        return jdbcTemplate.query(sql, assignmentRowMapper);
     }
 }

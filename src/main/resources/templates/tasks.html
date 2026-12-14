@@ -41,6 +41,14 @@
     Rediger
   </a>
 
+  <a th:href="@{/tasks/{id}/assign(id=${task.id})}">
+    Tildel medarbejder
+  </a>
+
+  <a th:href="@{/tasks/{id}/assignments(id=${task.id})}">
+    Se medarbejdertildelinger
+  </a>
+
   <form th:action="@{/tasks/{id}/delete(id=${task.id})}"
         method="post">
 
@@ -76,6 +84,14 @@
 
       <a th:href="@{/tasks/{id}/edit(id=${subtask.id})}">
         Rediger
+      </a>
+
+      <a th:href="@{/tasks/{id}/assign(id=${subtask.id})}">
+        Tildel medarbejder
+      </a>
+
+      <a th:href="@{/tasks/{id}/assignments(id=${subtask.id})}">
+        Se medarbejdertildelinger
       </a>
 
     </li>

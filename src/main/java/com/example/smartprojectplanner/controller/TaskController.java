@@ -1,7 +1,10 @@
+
 package com.example.smartprojectplanner.controller;
 
 import com.example.smartprojectplanner.model.Task;
+import com.example.smartprojectplanner.model.Assignment;
 import com.example.smartprojectplanner.service.TaskService;
+import com.example.smartprojectplanner.service.AssignmentService;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
@@ -10,10 +13,12 @@ import org.springframework.web.bind.annotation.*;
 public class TaskController {
 
     private final TaskService taskService;
+    private final AssignmentService assignmentService;
 
-    // Constructor til at hente TaskService
-    public TaskController(TaskService taskService) {
+    // Constructor til at hente services
+    public TaskController(TaskService taskService, AssignmentService assignmentService) {
         this.taskService = taskService;
+        this.assignmentService = assignmentService;
     }
 
     // Viser forsiden med delprojekter
@@ -94,5 +99,68 @@ public class TaskController {
         taskService.deleteById(id);
 
         return "redirect:/subprojects/" + subProjectId + "/tasks";
+    }
+
+    // Viser formularen til tildeling af medarbejder til en opgave
+    @GetMapping("/tasks/{id}/assign")
+    public String showAssignForm(@PathVariable int id, Model model) {
+
+        Task task = taskService.findById(id);
+
+        if (task == null) {
+            return "redirect:/";
+        }
+
+        model.addAttribute("task", task);
+        model.addAttribute("employees", assignmentService.getAllEmployees());
+        model.addAttribute("assignment", new Assignment());
+
+        return "assign-employee";
+    }
+
+    // Gemmer medarbejdertildeling på en opgave
+    @PostMapping("/tasks/{id}/assign")
+    public String assignEmployee(@PathVariable int id,
+                                 @ModelAttribute Assignment assignment,
+                                 Model model) {
+
+        assignment.setTaskId(id);
+
+        try {
+            assignmentService.assignEmployee(assignment);
+        } catch (IllegalArgumentException e) {
+
+            Task task = taskService.findById(id);
+
+            model.addAttribute("task", task);
+            model.addAttribute("employees", assignmentService.getAllEmployees());
+            model.addAttribute("assignment", assignment);
+            model.addAttribute("error", e.getMessage());
+
+            return "assign-employee";
+        }
+
+        return "redirect:/subprojects/"
+                + taskService.findById(id).getSubProjectId() + "/tasks";
+    }
+
+    // Viser medarbejdertildelinger på en bestemt opgave
+    @GetMapping("/tasks/{id}/assignments")
+    public String showAssignments(@PathVariable int id, Model model) {
+
+        Task task = taskService.findById(id);
+
+        if (task == null) {
+            return "redirect:/";
+        }
+
+        model.addAttribute("task", task);
+        model.addAttribute("assignments",
+                assignmentService.getAssignmentsForTask(id));
+
+        model.addAttribute("employees",
+                assignmentService.getAllEmployees());
+
+        return "task-assignments";
     }
 }

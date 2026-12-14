@@ -1,0 +1,63 @@
+
+<!DOCTYPE html>
+<html lang="da" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Medarbejdertildelinger</title>
+</head>
+<body>
+
+<h1>Medarbejdere på opgaven</h1>
+
+<h2 th:text="${task.name}">Opgavens navn</h2>
+
+<table border="1">
+
+  <thead>
+  <tr>
+    <th>Medarbejder</th>
+    <th>Tildelte timer</th>
+  </tr>
+  </thead>
+
+  <tbody>
+
+  <tr th:each="assignment : ${assignments}">
+
+    <td>
+            <span th:each="employee : ${employees}"
+                  th:if="${employee.id == assignment.employeeId}"
+                  th:text="${employee.name}">
+            </span>
+    </td>
+
+    <td th:text="${assignment.assignedHours} + ' timer'">
+      0 timer
+    </td>
+
+  </tr>
+
+  <tr th:if="${#lists.isEmpty(assignments)}">
+    <td colspan="2">
+      Ingen medarbejdere er tildelt denne opgave endnu.
+    </td>
+  </tr>
+
+  </tbody>
+
+</table>
+
+<br>
+
+<a th:href="@{/tasks/{id}/assign(id=${task.id})}">
+  Tildel en medarbejder
+</a>
+
+<br><br>
+
+<a th:href="@{/subprojects/{id}/tasks(id=${task.subProjectId})}">
+  Tilbage til opgaver
+</a>
+
+</body>
+</html>
