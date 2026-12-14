@@ -49,8 +49,8 @@ public class TaskService {
     }
 
     // US6: afviser negative timer og slutdato før startdato
-    private void validateEstimateAndDates(Double estimatedHours, LocalDate startDate, LocalDate deadline) {
-        if (estimatedHours != null && estimatedHours < 0) {
+    private void validateEstimateAndDates(double estimatedHours, LocalDate startDate, LocalDate deadline) {
+        if ( estimatedHours < 0) {
             throw new IllegalArgumentException("Estimerede timer må ikke være negative");
         }
         if (startDate != null && deadline != null && deadline.isBefore(startDate)) {

@@ -24,7 +24,7 @@ public class TaskRepository {
         task.setName(rs.getString("name"));
         task.setSubProjectId(rs.getInt("sub_project_id"));
         task.setParentTaskId(rs.getObject("parent_task_id", Integer.class)); // null hvis ingen forælder
-        task.setEstimatedHours(rs.getObject("estimated_hours", Double.class)); // US6: null hvis ikke angivet
+        task.setEstimatedHours(rs.getObject("estimated_hours", double.class)); // US6: null hvis ikke angivet
         task.setStartDate(rs.getObject("start_date", LocalDate.class));
         task.setDeadline(rs.getObject("deadline", LocalDate.class));
 
