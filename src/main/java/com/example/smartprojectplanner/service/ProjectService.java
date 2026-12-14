@@ -1,9 +1,10 @@
-
 package com.example.smartprojectplanner.service;
 
 import com.example.smartprojectplanner.model.Project;
 import com.example.smartprojectplanner.repository.ProjectRepository;
 import org.springframework.stereotype.Service;
+import java.util.ArrayList;
+import java.time.LocalDate;
 
 import java.util.List;
 
@@ -59,4 +60,18 @@ public class ProjectService {
     public void deleteProject(int id) {
         projectRepository.deleteById(id);
     }
+
+    public List<Project> getUpcomingProjects() {
+        List<Project> upcomingProjects = new ArrayList<>();
+
+        for (Project project : projectRepository.findAll()) {
+            if (project.getDeadline() != null
+                    && !project.getDeadline().isBefore(LocalDate.now())) {
+                upcomingProjects.add(project);
+            }
+        }
+
+        return upcomingProjects;
+    }
 }
+
