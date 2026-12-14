@@ -99,4 +99,18 @@ public class ProjectRepository {
 
         jdbcTemplate.update(sql, id);
     }
+
+    public List<Project> searchByName(String search){
+        String sql = """"
+                SELECT *
+                        FROM projects
+                        WHERE LOWER(name) LIKE LOWER(?)
+                        """;
+        return jdbcTemplate.query(
+                sql,
+                projectRowMapper,
+                "%" +search +"%"
+        );
+
+    }
 }

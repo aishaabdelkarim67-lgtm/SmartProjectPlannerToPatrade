@@ -2,48 +2,91 @@
 <html lang="da" xmlns:th ="http://www.thymrleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>Rediger projekt</title>
+    <meta name="viewport"
+          content="widt=device-width, initial-scale=1.0">
+    <title>Rediger projekt - Patrade</title>
+
     <style>
-      body{
-          front-family: Arial,sans-serif;
-      }
-      .form-box{
-          width: 400px;
-          margin: 60px auto;
-          padding: 24px;
-          border: 1px solid black;
-          border-radius: 20px;
-      }
-      label{
-          display: block;
-          margin-top:16px;
-      }
-      input{
-          box-sizing: border-box;
-          width: 100%;
-          padding:8px;
-      }
-      .dates{
-          display:flex;
-          gap: 20px;
-      }
-      .dates> div{
-          flex:1;
-      }
-      .buttons{
-          display: flex;
-          justify-content:flex-end;
-          gap: 10px;
-          margin-top: 20px;
-      }
-      button{
-          background-color:#2563eb;
-          color: white;
-          border: none;
-          padding: 8px 20px;
-          border-radius: 5px;
-          cursor: pointer;
-      }
+     *{
+         box-sizing: border-box;
+     }
+
+     body{
+         margin: 0;
+         font-family: Arial,sans-serif;
+         background-color:#f4f6f9;
+         color:#1f2937;
+     }
+     .form-box{
+         width:450px;
+         max-width:90%;
+         margin:60px auto;
+         padding:28px;
+         background-color: white;
+         border: 1px solid #d1d5db;
+         border-radius: 12px;
+     }
+
+     h1{
+         margin-top:0;
+         font-size:26px;
+     }
+     label{
+         display:block;
+         margin-top: 16px;
+         margin-bottom:6px;
+         font-weight: bold;
+     }
+     input,
+     textarea,
+     select{
+         width: 100%;
+         padding: 10px;
+         border:1px solid #cbd5e1;
+         border-radius: 6px;
+         font-family: Arial, sans-serif;
+     }
+     textarea{
+         min-height: 90px;
+         resize: vertical;
+     }
+     .dates{
+         display: flex;
+         gap: 16px;
+     }
+     .dates> div{
+         flex: 1;
+         min-width: 0;
+     }
+     .buttons{
+         display:flex;
+         justify-content:flex-end;
+         align-items: center ;
+         gap:10px;
+         margin-top:24px;
+
+     }
+     .save-button{
+         background-color:#2563eb;
+         color:white;
+         border:none ;
+         padding: 10px 20px;
+         border-radius: 6px;
+     }
+     .cancel-button{
+         color:#475569;
+         text-decoration: none;
+         padding: 10px 16px;
+         border: 1px solid #cbd5e1;
+         border-radius: 6px;
+
+     }
+     @media(max-width: 500px){
+         .dates{
+             flex-direction: column;
+             gap: 0
+         }
+     }
 
     </style>
 </head>
@@ -53,28 +96,63 @@
 
 <h1>Rediger projekt</h1>
 
-<form th:action ="@{/project/{id}/edit(id=">
+<form th:action ="@{/project/{id}/edit(id=${project.id})}"
+      th:object="${project}"
+      method="post">
 
-<label>Projektnavn</label>
-<input type="text" th: field="*{name}" required>
+<label for="name">Projektnavn</label>
+<input type="text"
+       id="name"
+       th:field="*{name}"
+       required>
 
-<label>Status</label>
-<input type ="text" th: field ="*{status}" required>
+<label for="description">Beskrivelse</label>
+<textarea id="description"
+       th:field="*{description}">
 
-<label>Startsdato</label>
-<input type="date" th: field ="*{startDate" required>
+</textarea>
 
-<label>Slutdato</label>
-<input type="date" th: field =*{slutD >
+<label for="status">Status</label>
+    <select id="status"
+            th:field="*{status}">
 
+        <option value= "Ikke startet">
+        Ikke startet
+        </option>
 
-<button type="submit">Gem</button>
+        <option value="I gang">
+            I gang
+        </option>
 
-<a href="/project">Annuller</a>
+        <option value="Afsluttet">
+            Afsluttet
+        </option>
 
-<a>href="/project" </a>
+    </select>
 
+    <div class="dates">
+        <label for="startDate">Startdato</label>
+        <input type="date"
+               id="startDate"
+               th:field="*{startDate}">
+    </div>
+       <div>
+               <label for="deadline">Slutdato</label>
+               <input type="date"
+                      id="deadline"
+                      th:field="*{deadline">
+       </div>
 
+       <div class="buttons">
+           <a th:href="@{/projects}"
+              class="cancel-button">
+               Annuler
+           </a>
+           <button type="submit"
+                    class="save-button">
+                Gem ændringer
+           </button>
+       </div>
 </form>
 </div>
 </body>

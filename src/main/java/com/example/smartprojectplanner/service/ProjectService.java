@@ -55,4 +55,7 @@ public class ProjectService {
     public void deleteProject(int id) {
         projectRepository.deleteById(id);
     }
+    public List<Project> searchProjects(String search){
+        return projectRepository.searchByName(search);
+    }
 }

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="da" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <title>Slet projekt - Patrade </title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body{
+            margin: 0;
+            font-family: Arial,sans-serif;
+            background-color:#f4f6f9;
+            color:#1f2937;
+        }
+
+        .delete-box{
+            width:450px;
+            max-width:90%;
+            margin:100px auto;
+            padding:30px;
+            background-color: white;
+            border: 1px solid #d1d5db;
+            border-radius: 12px;
+            text-align: center;
+        }
+        h1 {
+            margin-top: 0;
+            font-size: 26px;
+        }
+        p{
+            color:#475569;
+            line-height:1.6;
+        }
+        .project-name{
+            font-weight: bold;
+            color:#1f2937;
+        }
+        .buttons{
+            display:flex;
+            justify-content: center;
+            gap:12px;
+            margin-top: 25px;
+
+        }
+        .cancel-button{
+            display: inline-block;
+            padding: 11px 18px;
+            color: #455569;
+            text-decoration:none ;
+            border:1px solid #cbd5e1 ;
+            border-radius: 6px;
+        }
+        .delete-button{
+            padding: 11px 18px;
+            background-color: #dc2626;
+            color:white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+</style>
+</head>
+
+<body>
+
+<div class="delete-box">
+
+    <h1>Slet projekt?</h1>
+    <p>
+        Er du sikker på, at du vil slette projektet?
+        <span class="project-name"
+              th:text="${project.name}">
+            Projektnavn
+        </span>
+    </p>
+    <p>
+        Denne handling kan ikke fortrydes.
+    </p>
+    <div class="buttons">
+        <a th:href="@{/projects}"
+           class="cancel-button">
+            Annuller
+        </a>
+
+        <form th:action="@{/projects/{id}/delete(id=${project.id})}"
+              method ="post">
+
+            <button type="submit"
+                    class="delete-button">
+                Ja, slet projektet
+            </button>
+        </form>
+
+    </div>
+</div>
+
+</body>
+</html>
+
