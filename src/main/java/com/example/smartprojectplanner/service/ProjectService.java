@@ -1,4 +1,3 @@
-
 package com.example.smartprojectplanner.service;
 
 import com.example.smartprojectplanner.model.Project;
@@ -55,5 +54,8 @@ public class ProjectService {
     // Delete project
     public void deleteProject(int id) {
         projectRepository.deleteById(id);
+    }
+    public List<Project> searchProjects(String search){
+        return projectRepository.searchByName(search);
     }
 }
