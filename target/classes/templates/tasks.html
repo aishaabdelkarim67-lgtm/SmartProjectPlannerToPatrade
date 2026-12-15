@@ -1,0 +1,107 @@
+
+<!DOCTYPE html>
+<html lang="da" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Opgaver</title>
+</head>
+<body>
+
+<h1>Opgaver i delprojekt</h1>
+
+<a th:href="@{/subprojects/{id}/tasks/new(id=${subProjectId})}">
+  Opret ny opgave
+</a>
+
+<div th:each="task : ${tasks}"
+     th:if="${task.parentTaskId == null}">
+
+  <h2 th:text="${task.name}">Opgavens navn</h2>
+
+  <p>
+    Estimerede timer:
+    <span th:text="${task.estimatedHours}">0</span> timer
+  </p>
+
+  <p>
+    Startdato:
+    <span th:text="${task.startDate}">Startdato</span>
+  </p>
+
+  <p>
+    Slutdato:
+    <span th:text="${task.deadline}">Slutdato</span>
+  </p>
+
+  <a th:href="@{/subprojects/{id}/tasks/new(id=${subProjectId},parentId=${task.id})}">
+    Tilføj delopgave
+  </a>
+
+  <a th:href="@{/tasks/{id}/edit(id=${task.id})}">
+    Rediger
+  </a>
+
+  <a th:href="@{/tasks/{id}/assign(id=${task.id})}">
+    Tildel medarbejder
+  </a>
+
+  <a th:href="@{/tasks/{id}/assignments(id=${task.id})}">
+    Se medarbejdertildelinger
+  </a>
+
+  <form th:action="@{/tasks/{id}/delete(id=${task.id})}"
+        method="post">
+
+    <input type="hidden"
+           name="subProjectId"
+           th:value="${subProjectId}">
+
+    <button type="submit">Slet</button>
+  </form>
+
+  <h3>Delopgaver</h3>
+
+  <ul>
+    <li th:each="subtask : ${tasks}"
+        th:if="${subtask.parentTaskId != null and subtask.parentTaskId == task.id}">
+
+      <strong th:text="${subtask.name}">Delopgave</strong>
+
+      <p>
+        Estimerede timer:
+        <span th:text="${subtask.estimatedHours}">0</span> timer
+      </p>
+
+      <p>
+        Startdato:
+        <span th:text="${subtask.startDate}">Startdato</span>
+      </p>
+
+      <p>
+        Slutdato:
+        <span th:text="${subtask.deadline}">Slutdato</span>
+      </p>
+
+      <a th:href="@{/tasks/{id}/edit(id=${subtask.id})}">
+        Rediger
+      </a>
+
+      <a th:href="@{/tasks/{id}/assign(id=${subtask.id})}">
+        Tildel medarbejder
+      </a>
+
+      <a th:href="@{/tasks/{id}/assignments(id=${subtask.id})}">
+        Se medarbejdertildelinger
+      </a>
+
+    </li>
+  </ul>
+
+</div>
+
+<p th:if="${#lists.isEmpty(tasks)}">
+  Der er endnu ikke oprettet nogen opgaver.
+</p>
+
+</body>
+</html>
