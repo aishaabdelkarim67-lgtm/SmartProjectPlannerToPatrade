@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="da" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+
+    <title>Projektdetaljer - Patrade</title>
+
+  <style>
+    *{
+      box-sizing: border-box;
+    }
+
+    body{
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #f4f6f9;
+      color: #1f2937;
+
+    }
+    .layout{
+      display: flex;
+      min-height: 100vh;
+
+    }
+    .sidebar{
+      width: 220px;
+      padding: 25px 18px;
+      background-color:#142d50;
+      color: white;
+    }
+    .sidebar h2{
+      margin: 0;
+    }
+    .sidebar p{
+      color:#cbd5e1;
+      font-size: 12px;
+    }
+    .sidebar a{
+      display: block;
+      margin-top: 12px;
+      padding: 12px;
+      color:white;
+      text-decoration: none ;
+      border-radius: 6px;
+    }
+    .sidebar a.active{
+      background-color: #2563eb;
+    }
+    .content{
+      flex:1;
+      padding:35px;
+      min-width: 0;
+
+    }
+    .header{
+      display:flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 25px;
+      gap:15px;
+    }
+    h1 {
+      margin: 0;
+      font-size: 28px;
+    }
+    .back-button{
+      color:#2563eb;
+      text-decoration:none;
+    }
+    .details-card {
+      background-color: white;
+      border: 1px solid #d1d5db;
+      border-radius: 12px;
+      padding: 30px
+    }
+    .details{
+      margin-bottom: 22px;
+    }
+    .detail-label{
+      font-weight: bold;
+      color: #64748b;
+      margin-bottom: 8px;
+    }
+    .detail-value{
+      font-size: 16px;
+    }
+
+    .back-button{
+      display:inline-block;
+      margin-top:10px;
+      padding: 12px 18px;
+      background-color: #2563eb;
+      color: white;
+      text-decoration:none;
+      border-radius: 6px;
+    }
+    @media(max-width: 700px){
+      .layout{
+        flex-direction: column;
+      }
+      .sidebar{
+        width: 100%;
+      }
+      .content{
+        padding: 20px;
+      }
+    }
+    </style>
+</head>
+
+<body>
+
+<div class = "layout">
+  <aside class="sidebar">
+    <h2>Patrade</h2>
+    <p>Smart Project Planner</p>
+
+    <a href="#">Dashboard</a>
+
+    <a th:href="@{/projects}"
+       class="active">
+       Projekter
+    </a>
+    <a href="#">Medarbejder</a>
+    <a href="#">Planlægning</a>
+  </aside>
+
+  <main class="content">
+    <div class="header">
+      <h1>Projektdetaljer</h1>
+    </div>
+    <div class="details-card">
+      <div class="detail-label">
+          Projektnavn
+      </div>
+    <div class="detail-value"
+         th:text="${project.name}">
+
+      Projektnavn
+    </div>
+
+    <div class="detail">
+      <div class="detail-label">
+        Beskrivelse
+      </div>
+      <div class="detail-value"
+           th:text="${project.description}">
+
+        Projektbeskrivelse
+      </div>
+
+    </div>
+
+    <div class="details">
+      <div class="detail-label">
+        Startdato
+      </div>
+      <div class="detail-value"
+           th:text="${project.startDate}">
+           Startdato
+      </div>
+    </div>
+      <div class="detail">
+           <div class="detail-label">
+             Deadline
+           </div>
+             <div class="detail-value"
+                  th:text="${project.deadline}">
+                Deadline
+               </div>
+             </div>
+
+             <div class="detail">
+               <div class="detail-label">
+                 Status
+                 </div>
+               <div class="detail-value"
+                    th:text="${project.status}">
+               </div>
+
+               </div>
+
+             <a th:href="@{/projects}"
+                class="back-button">
+                Tilbage til projekter
+             </a>
+
+    </div>
+
+
+
+  </main>
+</div>
+
+</body>
+</html>
