@@ -101,7 +101,7 @@ public class ProjectRepository {
     }
 
     public List<Project> searchByName(String search){
-        String sql = """"
+        String sql = """
                 SELECT *
                         FROM projects
                         WHERE LOWER(name) LIKE LOWER(?)
