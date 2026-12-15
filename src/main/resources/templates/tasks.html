@@ -1,0 +1,117 @@
+
+<!DOCTYPE html>
+<html lang="da" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Opgaver</title>
+   <style>
+       .total-hours{
+           background-color:#f4f6f9;
+           border: 1px solid #d1d5db;
+           border-radius:12px;
+           padding:20px;
+           margin-top:20px;
+       }
+   </style>
+</head>
+<body>
+
+<h1>Opgaver i delprojekt</h1>
+
+<a th:href="@{/subprojects/{id}/tasks/new(id=${subProjectId})}">
+    Opret ny opgave
+</a>
+
+<div class="task"
+     th:each="task : ${tasks}"
+     th:if="${task.parentTaskId == null}">
+
+    <h2 th:text="${task.name}">Opgavens navn</h2>
+
+    <ul class="task-info">
+        <li>
+            Estimerede timer:
+            <span th:text="${task.estimatedHours != null ? task.estimatedHours + ' t' : '-'}"></span>
+        </li>
+
+        <li>
+            Startdato:
+            <span th:text="${task.startDate != null ? #temporals.format(task.startDate, 'dd-MM-yyyy') : '-'}"></span>
+        </li>
+
+        <li>
+            Slutdato:
+            <span th:text="${task.deadline != null ? #temporals.format(task.deadline, 'dd-MM-yyyy') : '-'}"></span>
+        </li>
+    </ul>
+
+    <div class="task-actions">
+
+        <a th:href="@{/subprojects/{id}/tasks/new(id=${subProjectId},parentId=${task.id})}">
+            Tilføj delopgave
+        </a>
+
+        <a th:href="@{/tasks/{id}/edit(id=${task.id})}">
+            Rediger opgave
+        </a>
+
+        <form th:action="@{/tasks/{id}/delete(id=${task.id})}"
+              method="post">
+            <input type="hidden"
+                   name="subProjectId"
+                   th:value="${subProjectId}">
+            <button type="submit">Slet</button>
+        </form>
+
+    </div>
+
+    <ul class="subtasks">
+
+        <li class="subtask"
+            th:each="subtask : ${tasks}"
+            th:if="${subtask.parentTaskId != null and subtask.parentTaskId == task.id}">
+
+            <h3 class="subtask-name" th:text="${subtask.name}">Delopgave</h3>
+
+            <ul class="task-info">
+                <li>
+                    Estimerede timer:
+                    <span th:text="${subtask.estimatedHours != null ? subtask.estimatedHours + ' t' : '-'}"></span>
+                </li>
+
+                <li>
+                    Startdato:
+                    <span th:text="${subtask.startDate != null ? #temporals.format(subtask.startDate, 'dd-MM-yyyy') : '-'}"></span>
+                </li>
+
+                <li>
+                    Slutdato:
+                    <span th:text="${subtask.deadline != null ? #temporals.format(subtask.deadline, 'dd-MM-yyyy') : '-'}"></span>
+                </li>
+            </ul>
+
+            <a th:href="@{/tasks/{id}/edit(id=${subtask.id})}">
+                Rediger delopgave
+            </a>
+
+        </li>
+
+    </ul>
+
+</div>
+
+<p th:if="${#lists.isEmpty(tasks)}">
+    Der er ingen opgaver endnu.
+</p>
+
+<div class="total-hours">
+    <h3> Samlet estimeret tidsforbrug</h3>
+
+    <p>
+        <span th:text="${totalHours}">0</span>
+        timer
+    </p>
+</div>
+
+</body>
+</html>
