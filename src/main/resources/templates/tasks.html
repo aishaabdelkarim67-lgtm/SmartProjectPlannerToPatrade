@@ -1,29 +1,121 @@
-
 <!DOCTYPE html>
 <html lang="da" xmlns:th="http://www.thymeleaf.org">
 <head>
   <meta charset="UTF-8">
   <title>Opgaver</title>
+
+  <style>
+    *{
+      box-sizing: border-box;
+    }
+
+    body{
+      margin: 0;
+      padding: 40px 20px;
+      background-color:#f4f6f9;
+      font-family: Arial, sans-serif;
+      color: #1f2937;
+
+    }
+    .container{
+      max-width: 900px;
+      margin: auto;
+    }
+    h1{
+      font-size:24px;
+      font-weight: 600;
+      margin-bottom: 25px;
+
+    }
+    h2{
+      font-size:19px;
+      margin-top: 0;
+    }
+    .task-card{
+      background-color:white;
+      border:1px solid #d1d5db;
+      border-radius: 14px;
+      padding: 25px;
+      margin-top: 20px;
+    }
+    .btn{
+      display:inline-block;
+      padding:10px 16px;
+      background-color:#243b55;
+      color:white;
+      text-decoration: none;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+    .btn.hover{
+      background-color:#1a2c40;
+    }
+    .edit-btn{
+      display: inline-block;
+      padding: 10px 16px;
+      background-color: #e8edf3;
+      color: #334155;
+      text-decoration: none;
+      border-radius: 8px;
+      font-size: 14px;
+
+    }
+    .delete-btn{
+      padding: 10px 16px;
+      background-color:#fee2e2;
+      color:#b91c1c;
+      border:#b91c1c;
+      border: none;
+      border-radius:8px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    form{
+      display: inline-block;
+    }
+
+    u1{
+      list-style: none;
+      padding: 0;
+      margin-top: 20px;
+    }
+
+    li{
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding:12px;
+      margin-bottom: 10px;
+      background-color: #f4f6f9;
+      border-radius:8px ;
+    }
+
+  </style>
 </head>
 <body>
 
+<div class="container">
 <h1>Opgaver i delprojekt</h1>
 
-<a th:href="@{/subprojects/{id}/tasks/new(id=${subProjectId})}">
-  Opret ny opgave
+<a class="btn"
+   th:href="@{/subprojects/{id}/tasks/new(id=${subProjectId})}">
+   Opret ny opgave
 </a>
 
-<div th:each="task : ${tasks}"
+<div class="task.card"
+     th:each="task : ${tasks}"
      th:if="${task.parentTaskId == null}">
 
   <h2 th:text="${task.name}">Opgavens navn</h2>
 
-  <a th:href="@{/subprojects/{id}/tasks/new(id=${subProjectId},parentId=${task.id})}">
-    Tilføj delopgave
+  <a class="btn"
+     th:href="@{/subprojects/{id}/tasks/new(id=${subProjectId},parentId=${task.id})}">
+     Tilføj delopgave
   </a>
 
-  <a th:href="@{/tasks/{id}/edit(id=${task.id})}">
-    Rediger
+  <a class="edit-btn"
+     th:href="@{/tasks/{id}/edit(id=${task.id})}">
+     Rediger
   </a>
 
   <form th:action="@{/tasks/{id}/delete(id=${task.id})}"
@@ -33,7 +125,9 @@
            name="subProjectId"
            th:value="${subProjectId}">
 
-    <button type="submit">Slet</button>
+    <button class ="delete-btn" type="submit">
+      Slet
+    </button>
   </form>
 
   <ul>
@@ -51,9 +145,11 @@
 
 </div>
 
-<p th:if="${#lists.isEmpty(tasks)}">
-
+<p class="empty-messege"
+   th:if="${#lists.isEmpty(tasks)}">
+  Der er endnu ingen opgaver i dette delprojekt.
 </p>
 
+</div>
 </body>
 </html>

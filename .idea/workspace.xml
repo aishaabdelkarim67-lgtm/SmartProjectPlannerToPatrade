@@ -5,7 +5,12 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="39d52726-1a77-4b57-a1cc-bb469e0b3dcd" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/src/main/resources/templates/create-task.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/dataSources.local.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/dataSources.local.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/dataSources/data_sources_history.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/dataSources/data_sources_history.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/templates/create task.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/templates/tasks.html" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/templates/tasks.html" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -33,12 +38,71 @@
     &quot;assignee&quot;: &quot;Bushra1000&quot;
   }
 }</component>
-  <component name="GithubPullRequestsUISettings">{
-  &quot;selectedUrlAndAccountId&quot;: {
-    &quot;url&quot;: &quot;https://github.com/aishaabdelkarim67-lgtm/SmartProjectPlannerToPatrade.git&quot;,
-    &quot;accountId&quot;: &quot;bb7aa777-3ba4-4a52-b57c-5ce658f36e38&quot;
+  <component name="GithubPullRequestsUISettings"><![CDATA[{
+  "selectedUrlAndAccountId": {
+    "url": "https://github.com/aishaabdelkarim67-lgtm/SmartProjectPlannerToPatrade.git",
+    "accountId": "21310df3-e620-4186-aee4-7f52a356d7e1"
   }
-}</component>
+}]]></component>
+  <component name="NextEditCompletionFeaturesState">
+    <decayedCancelled>
+      <entry key="MS100" value="5.771400398346853E-15" />
+      <entry key="MS500" value="0.001423032434473846" />
+      <entry key="S2" value="0.23620367944366513" />
+      <entry key="S5" value="0.8006853994550716" />
+      <entry key="S10" value="1.2511396940435051" />
+      <entry key="S30" value="1.7060844034981364" />
+      <entry key="S60" value="1.8471317375756013" />
+      <entry key="M2" value="2.0137263034368553" />
+      <entry key="M5" value="7.159955448356161" />
+      <entry key="M10" value="31.520236003943026" />
+      <entry key="M15" value="60.5772342777489" />
+      <entry key="M30" value="134.6051157728689" />
+      <entry key="H1" value="219.6583868440204" />
+      <entry key="H2" value="289.3420991105523" />
+      <entry key="H4" value="334.92779083596554" />
+      <entry key="D1" value="380.07085718289756" />
+      <entry key="W1" value="388.5618346496131" />
+    </decayedCancelled>
+    <decayedSelected>
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0" />
+      <entry key="S2" value="1.0" />
+      <entry key="S5" value="1.0" />
+      <entry key="S10" value="1.0" />
+      <entry key="S30" value="1.0000000155456052" />
+      <entry key="S60" value="1.0001323937964952" />
+      <entry key="M2" value="1.020113348585623" />
+      <entry key="M5" value="1.8992416566632895" />
+      <entry key="M10" value="5.087883505266055" />
+      <entry key="M15" value="8.234574578887269" />
+      <entry key="M30" value="14.96634270689923" />
+      <entry key="H1" value="21.702595367549634" />
+      <entry key="H2" value="26.858944331510163" />
+      <entry key="H4" value="30.12785219001823" />
+      <entry key="D1" value="33.30712359299418" />
+      <entry key="W1" value="33.89977179025411" />
+    </decayedSelected>
+    <decayedShown>
+      <entry key="MS100" value="6.221889949277386E-9" />
+      <entry key="MS500" value="0.023476230074658214" />
+      <entry key="S2" value="0.5745094484932164" />
+      <entry key="S5" value="1.4005777222386364" />
+      <entry key="S10" value="2.0061236821744317" />
+      <entry key="S30" value="2.609868484008669" />
+      <entry key="S60" value="2.796915549631716" />
+      <entry key="M2" value="3.0064874027471165" />
+      <entry key="M5" value="9.01619755628895" />
+      <entry key="M10" value="36.51849202286753" />
+      <entry key="M15" value="68.70096068991643" />
+      <entry key="M30" value="149.45297154030783" />
+      <entry key="H1" value="241.2659937088777" />
+      <entry key="H2" value="316.1389531047551" />
+      <entry key="H4" value="365.01982712739436" />
+      <entry key="D1" value="413.3712242091275" />
+      <entry key="W1" value="422.4606200633492" />
+    </decayedShown>
+  </component>
   <component name="ProjectColorInfo">{
   &quot;associatedIndex&quot;: 4
 }</component>
@@ -55,11 +119,13 @@
     "RunOnceActivity.typescript.service.memoryLimit.init": "true",
     "Spring Boot.SmartProjectPlannerApplication.executor": "Run",
     "codeWithMe.voiceChat.enabledByDefault": "false",
-    "git-widget-placeholder": "feature/us5-opgaver-delopgave",
+    "git-widget-placeholder": "#16 on feature/us5-opgaver-delopgave",
     "kotlin-language-version-configured": "true",
     "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.jshint": "true",
     "node.js.detected.package.tslint": "true",
     "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.jshint": "",
     "node.js.selected.package.tslint": "(autodetect)",
     "nodejs_package_manager_path": "npm",
     "project.structure.last.edited": "Modules",
@@ -80,8 +146,7 @@
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
-        <option value="bundled-jdk-30f59d01ecdd-37e91769500f-intellij.indexing.shared.core-IU-261.24374.151" />
-        <option value="bundled-js-predefined-d6986cc7102b-31caf2ab9e3c-JavaScript-IU-261.24374.151" />
+        <option value="bundled-jdk-30f59d01ecdd-20b81b3600b3-intellij.indexing.shared.core-IU-263.8311.190" />
       </set>
     </attachedChunks>
   </component>
