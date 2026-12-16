@@ -1,0 +1,11 @@
+# IntelliJ IDEA
+.idea/
+
+# Maven build files
+target/
+
+# Mac files
+.DS_Store
+
+# Temporary files
+~$*

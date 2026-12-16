@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="da" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+        content="width=device-width,initial-scale=1.0">
+  <title>Opret opgave</title>
+
+  <style>
+    *{
+      box-sizing:border-box;
+    }
+    body{
+      margin:0;
+      padding: 40px 20px;
+      background-color:#f4f6f9;
+      font-family: Arial,sans-serif;
+      color:#1f2937;
+
+    }
+
+    .form-card{
+      max-width: 600px;
+      margin: 40px auto;
+      padding: 30px;
+      background-color: white;
+      border: 1px solid #d1d5db;
+      border-radius: 14px;
+    }
+
+    h1{
+      margin-top: 0;
+      margin-bottom: 25px;
+      font-size: 24px;
+      font-weight: 600;
+    }
+
+    label{
+
+      display: block;
+      margin-bottom: 8px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    input{
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      margin-bottom: 20px;
+    }
+
+    button{
+      width: 100%;
+      padding: 12px;
+      background-color: #243b55 ;
+      color: white;
+      border: none;
+      border-radius:8px;
+      cursor:pointer;
+      font-size: 14px;
+    }
+
+    button:hover{
+      background-color: #1a2c40;
+    }
+    .back-link{
+      display: inline-block;
+      margin-top: 20px;
+      color: #475569;
+      text-decoration:none;
+      font-size:14px;
+    }
+    .back-link:hover{
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+<div class="form-card">
+
+
+<h1 th:if="${task.parentTaskId == null}">
+  Opret ny opgave
+</h1>
+
+<h1 th:if="${task.parentTaskId != null}">
+  Opret delopgave
+</h1>
+
+<form th:action="@{/subprojects/{id}/tasks(id=${task.subProjectId})}"
+      th:object="${task}"
+      method="post">
+
+  <input type="hidden" th:field="*{parentTaskId}">
+
+  <label for="name">Navn på opgave:</label>
+
+  <input type="text"
+         id="name"
+         th:field="*{name}"
+         placeholder="Indtast opgavens navn"
+         required>
+
+  <button type="submit">Gem</button>
+
+</form>
+
+<a      class="back-link"
+        th:href="@{/subprojects/{id}/tasks(id=${task.subProjectId})}">
+        Tilbage til opgaver
+</a>
+</div>
+</body>
+</html>
