@@ -42,7 +42,7 @@ public class SubProjectRepository {
 
     public void save(SubProject subProject) {
         String sql = """
-                INSERT INTO subprojects
+                INSERT INTO sub_project
                 (project_id, name, description, start_date, deadline, status)
                 VALUES (?, ?, ?, ?, ?,?)
                 """;
@@ -61,7 +61,7 @@ public class SubProjectRepository {
     public List<SubProject> findByProjectId(int projectId) {
         String sql = """
                 SELECT *
-                FROM subprojects
+                FROM sub_project
                 WHERE project_id = ?
                 ORDER BY id
                 """;

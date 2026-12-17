@@ -1,4 +1,5 @@
 package com.example.smartprojectplanner.model;
+
 import java.time.LocalDate;
 
 public class Task {
