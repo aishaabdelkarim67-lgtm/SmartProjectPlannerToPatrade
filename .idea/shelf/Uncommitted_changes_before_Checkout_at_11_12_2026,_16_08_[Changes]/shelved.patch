@@ -1,0 +1,241 @@
+Index: src/main/java/com/example/smartprojectplanner/SmartProjectPlannerApplication.java
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+>package com.example.smartprojectplanner;\n\nimport org.springframework.boot.SpringApplication;\nimport org.springframework.boot.autoconfigure.SpringBootApplication;\n\n@SpringBootApplication\npublic class SmartProjectPlannerApplication {\n    public static void main(String[]args){\n        SpringApplication.run(SmartProjectPlannerApplication.class,args);\n    }\n}\n
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/src/main/java/com/example/smartprojectplanner/SmartProjectPlannerApplication.java b/src/main/java/com/example/smartprojectplanner/SmartProjectPlannerApplication.java
+--- a/src/main/java/com/example/smartprojectplanner/SmartProjectPlannerApplication.java	(revision aa81b04cf3ced7cb55edac067b6ad7a5be5fac45)
++++ b/src/main/java/com/example/smartprojectplanner/SmartProjectPlannerApplication.java	(date 1797001663345)
+@@ -1,4 +1,7 @@
+ package com.example.smartprojectplanner;
++spring.datasource.url=jdbc:mysql://localhost:8080/smartprojectplanner
++        spring.datasource.username=root
++        spring.datasource.password=
+ 
+ import org.springframework.boot.SpringApplication;
+ import org.springframework.boot.autoconfigure.SpringBootApplication;
+Index: src/resources/templates/create-project.html
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/src/resources/templates/create-project.html b/src/resources/templates/create-project.html
+new file mode 100644
+--- /dev/null	(date 1797001667788)
++++ b/src/resources/templates/create-project.html	(date 1797001667788)
+@@ -0,0 +1,53 @@
++<!DOCTYPE html>
++<html lang="da" xmlns:th="http://www.thymeleaf.org">
++<head>
++    <meta charset="UTF-8">
++    <title>Opret projekt - Patrade</title>
++    <link rel="stylesheet" th:href="@{/css/style.css}">
++</head>
++<body>
++<div class="layout">
++
++    <nav class="sidebar">
++        <h1>Patrade</h1>
++        <p class="undertitel">Smart Project Planner</p>
++        <hr>
++        <a th:href="@{/dashboard}">Dashboard</a>
++        <a th:href="@{/projects}" class="aktiv">Projekter</a>
++        <a th:href="@{/employees}">Medarbejdere</a>
++        <a th:href="@{/planning}">Planlægning</a>
++    </nav>
++
++    <main class="indhold">
++
++        <div class="sidehoved">
++            <h2>Opret projekt</h2>
++        </div>
++
++        <div class="fejl" th:if="${fejl}" th:text="${fejl}">Fejlbesked</div>
++
++        <form class="formular" th:action="@{/projects/create}" th:object="${project}" method="post">
++
++            <label for="name">Projektnavn *</label>
++            <input type="text" id="name" th:field="*{name}" required>
++
++            <label for="description">Beskrivelse</label>
++            <textarea id="description" th:field="*{description}"></textarea>
++
++            <label for="startDate">Startdato</label>
++            <input type="date" id="startDate" th:field="*{startDate}">
++
++            <label for="deadline">Deadline</label>
++            <input type="date" id="deadline" th:field="*{deadline}">
++
++            <div class="knapper">
++                <button type="submit" class="knap">Gem projekt</button>
++                <a th:href="@{/projects}" class="knap knap-graa">Annuller</a>
++            </div>
++
++        </form>
++
++    </main>
++</div>
++</body>
++</html>
+\ No newline at end of file
+Index: src/resources/static/style.css
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/src/resources/static/style.css b/src/resources/static/style.css
+new file mode 100644
+--- /dev/null	(date 1797001667806)
++++ b/src/resources/static/style.css	(date 1797001667806)
+@@ -0,0 +1,148 @@
++/* ---------- Grundlæggende ---------- */
++* {
++    box-sizing: border-box;
++}
++
++body {
++    margin: 0;
++    font-family: Arial, Helvetica, sans-serif;
++    background-color: #ffffff;
++    color: #1a1a1a;
++}
++
++/* Hele siden: sidebar til venstre, indhold til højre */
++.layout {
++    display: flex;
++    min-height: 100vh;
++}
++
++/* ---------- Sidebar ---------- */
++.sidebar {
++    width: 260px;
++    background-color: #162947;
++    color: #ffffff;
++    padding: 24px 16px;
++}
++
++.sidebar h1 {
++    margin: 0;
++    font-size: 28px;
++}
++
++.sidebar .undertitel {
++    margin: 6px 0 20px 0;
++    font-size: 13px;
++}
++
++.sidebar hr {
++    border: none;
++    border-top: 1px solid #ffffff;
++    margin-bottom: 24px;
++}
++
++.sidebar a {
++    display: block;
++    color: #ffffff;
++    text-decoration: none;
++    padding: 14px 16px;
++    margin-bottom: 8px;
++    border-radius: 12px;
++    font-size: 18px;
++}
++
++.sidebar a:hover {
++    background-color: #24407a;
++}
++
++/* Det menupunkt man står på */
++.sidebar a.aktiv {
++    background-color: #2f5fe0;
++}
++
++/* ---------- Hovedindhold ---------- */
++.indhold {
++    flex: 1;
++    padding: 32px 48px;
++}
++
++.sidehoved {
++    display: flex;
++    justify-content: space-between;
++    align-items: center;
++    border-bottom: 1px solid #333333;
++    padding-bottom: 16px;
++    margin-bottom: 32px;
++}
++
++.sidehoved h2 {
++    margin: 0;
++    font-size: 44px;
++}
++
++/* ---------- Knapper ---------- */
++.knap {
++    display: inline-block;
++    background-color: #2f5fe0;
++    color: #ffffff;
++    border: none;
++    border-radius: 8px;
++    padding: 12px 24px;
++    font-size: 16px;
++    text-decoration: none;
++    cursor: pointer;
++}
++
++.knap:hover {
++    background-color: #2449b5;
++}
++
++.knap-graa {
++    background-color: #e8ecef;
++    color: #1a1a1a;
++}
++
++.knap-graa:hover {
++    background-color: #d3d9de;
++}
++
++/* ---------- Formular (Opret projekt) ---------- */
++.formular {
++    max-width: 600px;
++}
++
++.formular label {
++    display: block;
++    margin-bottom: 6px;
++    font-weight: bold;
++}
++
++.formular input,
++.formular textarea {
++    width: 100%;
++    padding: 12px 16px;
++    margin-bottom: 20px;
++    border: 1px solid #333333;
++    border-radius: 8px;
++    font-size: 16px;
++    font-family: inherit;
++}
++
++.formular textarea {
++    min-height: 120px;
++    resize: vertical;
++}
++
++.formular .knapper {
++    display: flex;
++    gap: 12px;
++}
++
++/* Fejlbesked, fx hvis deadline ligger før startdato */
++.fejl {
++    background-color: #fdecea;
++    color: #b3261e;
++    border: 1px solid #b3261e;
++    border-radius: 8px;
++    padding: 12px 16px;
++    margin-bottom: 20px;
++}
+\ No newline at end of file

@@ -1,0 +1,362 @@
+Index: src/main/java/com/example/smartprojectplanner/SmartProjectPlannerApplication.java
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+>package com.example.smartprojectplanner;\n\nimport org.springframework.boot.SpringApplication;\nimport org.springframework.boot.autoconfigure.SpringBootApplication;\n\n@SpringBootApplication\npublic class SmartProjectPlannerApplication {\n    public static void main(String[]args){\n        SpringApplication.run(SmartProjectPlannerApplication.class,args);\n    }\n}\n\n
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/src/main/java/com/example/smartprojectplanner/SmartProjectPlannerApplication.java b/src/main/java/com/example/smartprojectplanner/SmartProjectPlannerApplication.java
+--- a/src/main/java/com/example/smartprojectplanner/SmartProjectPlannerApplication.java	(revision 069e5234d9c6b9af5554886551b7a01bc9900b3a)
++++ b/src/main/java/com/example/smartprojectplanner/SmartProjectPlannerApplication.java	(date 1797002104107)
+@@ -5,8 +5,7 @@
+ 
+ @SpringBootApplication
+ public class SmartProjectPlannerApplication {
+-    public static void main(String[]args){
+-        SpringApplication.run(SmartProjectPlannerApplication.class,args);
++    public static void main(String[] args) {
++        SpringApplication.run(SmartProjectPlannerApplication.class, args);
+     }
+-}
+-
++}
+\ No newline at end of file
+Index: target/classes/application.properties
+===================================================================
+diff --git a/target/classes/application.properties b/target/classes/application.properties
+deleted file mode 100644
+--- a/target/classes/application.properties	(revision 069e5234d9c6b9af5554886551b7a01bc9900b3a)
++++ /dev/null	(revision 069e5234d9c6b9af5554886551b7a01bc9900b3a)
+@@ -1,1 +0,0 @@
+-spring.application.name=SmartProjectPlanner
+Index: src/main/resources/application.properties
+===================================================================
+diff --git a/src/main/resources/application.properties b/src/main/resources/application.properties
+deleted file mode 100644
+--- a/src/main/resources/application.properties	(revision 069e5234d9c6b9af5554886551b7a01bc9900b3a)
++++ /dev/null	(revision 069e5234d9c6b9af5554886551b7a01bc9900b3a)
+@@ -1,1 +0,0 @@
+-spring.application.name=SmartProjectPlanner
+Index: src/resources/static/style.css
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/src/resources/static/style.css b/src/resources/static/style.css
+new file mode 100644
+--- /dev/null	(date 1797001691330)
++++ b/src/resources/static/style.css	(date 1797001691330)
+@@ -0,0 +1,148 @@
++/* ---------- Grundlæggende ---------- */
++* {
++    box-sizing: border-box;
++}
++
++body {
++    margin: 0;
++    font-family: Arial, Helvetica, sans-serif;
++    background-color: #ffffff;
++    color: #1a1a1a;
++}
++
++/* Hele siden: sidebar til venstre, indhold til højre */
++.layout {
++    display: flex;
++    min-height: 100vh;
++}
++
++/* ---------- Sidebar ---------- */
++.sidebar {
++    width: 260px;
++    background-color: #162947;
++    color: #ffffff;
++    padding: 24px 16px;
++}
++
++.sidebar h1 {
++    margin: 0;
++    font-size: 28px;
++}
++
++.sidebar .undertitel {
++    margin: 6px 0 20px 0;
++    font-size: 13px;
++}
++
++.sidebar hr {
++    border: none;
++    border-top: 1px solid #ffffff;
++    margin-bottom: 24px;
++}
++
++.sidebar a {
++    display: block;
++    color: #ffffff;
++    text-decoration: none;
++    padding: 14px 16px;
++    margin-bottom: 8px;
++    border-radius: 12px;
++    font-size: 18px;
++}
++
++.sidebar a:hover {
++    background-color: #24407a;
++}
++
++/* Det menupunkt man står på */
++.sidebar a.aktiv {
++    background-color: #2f5fe0;
++}
++
++/* ---------- Hovedindhold ---------- */
++.indhold {
++    flex: 1;
++    padding: 32px 48px;
++}
++
++.sidehoved {
++    display: flex;
++    justify-content: space-between;
++    align-items: center;
++    border-bottom: 1px solid #333333;
++    padding-bottom: 16px;
++    margin-bottom: 32px;
++}
++
++.sidehoved h2 {
++    margin: 0;
++    font-size: 44px;
++}
++
++/* ---------- Knapper ---------- */
++.knap {
++    display: inline-block;
++    background-color: #2f5fe0;
++    color: #ffffff;
++    border: none;
++    border-radius: 8px;
++    padding: 12px 24px;
++    font-size: 16px;
++    text-decoration: none;
++    cursor: pointer;
++}
++
++.knap:hover {
++    background-color: #2449b5;
++}
++
++.knap-graa {
++    background-color: #e8ecef;
++    color: #1a1a1a;
++}
++
++.knap-graa:hover {
++    background-color: #d3d9de;
++}
++
++/* ---------- Formular (Opret projekt) ---------- */
++.formular {
++    max-width: 600px;
++}
++
++.formular label {
++    display: block;
++    margin-bottom: 6px;
++    font-weight: bold;
++}
++
++.formular input,
++.formular textarea {
++    width: 100%;
++    padding: 12px 16px;
++    margin-bottom: 20px;
++    border: 1px solid #333333;
++    border-radius: 8px;
++    font-size: 16px;
++    font-family: inherit;
++}
++
++.formular textarea {
++    min-height: 120px;
++    resize: vertical;
++}
++
++.formular .knapper {
++    display: flex;
++    gap: 12px;
++}
++
++/* Fejlbesked, fx hvis deadline ligger før startdato */
++.fejl {
++    background-color: #fdecea;
++    color: #b3261e;
++    border: 1px solid #b3261e;
++    border-radius: 8px;
++    padding: 12px 16px;
++    margin-bottom: 20px;
++}
+\ No newline at end of file
+Index: src/resources/application.properties
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>ISO-8859-1
+===================================================================
+diff --git a/src/resources/application.properties b/src/resources/application.properties
+new file mode 100644
+--- /dev/null	(date 1797002505219)
++++ b/src/resources/application.properties	(date 1797002505219)
+@@ -0,0 +1,6 @@
++spring.application.name=SmartProjectPlanner
++spring.datasource.url=jdbc:mysql://localhost:3306/smartprojectplanner
++spring.datasource.username=root
++spring.datasource.password=dit_password
++spring.datasource.driver-class-name=com.mysql.cj.jdbc.Driver
++server.port=8081
+Index: src/resources/templates/create-project.html
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/src/resources/templates/create-project.html b/src/resources/templates/create-project.html
+new file mode 100644
+--- /dev/null	(date 1797001691312)
++++ b/src/resources/templates/create-project.html	(date 1797001691312)
+@@ -0,0 +1,53 @@
++<!DOCTYPE html>
++<html lang="da" xmlns:th="http://www.thymeleaf.org">
++<head>
++    <meta charset="UTF-8">
++    <title>Opret projekt - Patrade</title>
++    <link rel="stylesheet" th:href="@{/css/style.css}">
++</head>
++<body>
++<div class="layout">
++
++    <nav class="sidebar">
++        <h1>Patrade</h1>
++        <p class="undertitel">Smart Project Planner</p>
++        <hr>
++        <a th:href="@{/dashboard}">Dashboard</a>
++        <a th:href="@{/projects}" class="aktiv">Projekter</a>
++        <a th:href="@{/employees}">Medarbejdere</a>
++        <a th:href="@{/planning}">Planlægning</a>
++    </nav>
++
++    <main class="indhold">
++
++        <div class="sidehoved">
++            <h2>Opret projekt</h2>
++        </div>
++
++        <div class="fejl" th:if="${fejl}" th:text="${fejl}">Fejlbesked</div>
++
++        <form class="formular" th:action="@{/projects/create}" th:object="${project}" method="post">
++
++            <label for="name">Projektnavn *</label>
++            <input type="text" id="name" th:field="*{name}" required>
++
++            <label for="description">Beskrivelse</label>
++            <textarea id="description" th:field="*{description}"></textarea>
++
++            <label for="startDate">Startdato</label>
++            <input type="date" id="startDate" th:field="*{startDate}">
++
++            <label for="deadline">Deadline</label>
++            <input type="date" id="deadline" th:field="*{deadline}">
++
++            <div class="knapper">
++                <button type="submit" class="knap">Gem projekt</button>
++                <a th:href="@{/projects}" class="knap knap-graa">Annuller</a>
++            </div>
++
++        </form>
++
++    </main>
++</div>
++</body>
++</html>
+\ No newline at end of file
+Index: .idea/workspace.xml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+><?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<project version=\"4\">\n  <component name=\"AutoImportSettings\">\n    <option name=\"autoReloadType\" value=\"SELECTIVE\" />\n  </component>\n  <component name=\"ChangeListManager\">\n    <list default=\"true\" id=\"39d52726-1a77-4b57-a1cc-bb469e0b3dcd\" name=\"Changes\" comment=\"\">\n      <change afterPath=\"$PROJECT_DIR$/src/main/java/com/example/smartprojectplanner/controller/ProjectController.java\" afterDir=\"false\" />\n      <change beforePath=\"$PROJECT_DIR$/.idea/workspace.xml\" beforeDir=\"false\" afterPath=\"$PROJECT_DIR$/.idea/workspace.xml\" afterDir=\"false\" />\n      <change beforePath=\"$PROJECT_DIR$/src/main/java/com/example/smartprojectplanner/model/Project.java\" beforeDir=\"false\" />\n      <change beforePath=\"$PROJECT_DIR$/src/main/java/com/example/smartprojectplanner/service/ProjectService.java\" beforeDir=\"false\" afterPath=\"$PROJECT_DIR$/src/main/java/com/example/smartprojectplanner/service/ProjectService.java\" afterDir=\"false\" />\n    </list>\n    <option name=\"SHOW_DIALOG\" value=\"false\" />\n    <option name=\"HIGHLIGHT_CONFLICTS\" value=\"true\" />\n    <option name=\"HIGHLIGHT_NON_ACTIVE_CHANGELIST\" value=\"false\" />\n    <option name=\"LAST_RESOLUTION\" value=\"IGNORE\" />\n  </component>\n  <component name=\"FileTemplateManagerImpl\">\n    <option name=\"RECENT_TEMPLATES\">\n      <list>\n        <option value=\"Class\" />\n        <option value=\"package-info\" />\n      </list>\n    </option>\n  </component>\n  <component name=\"Git.Merge.Settings\">\n    <option name=\"BRANCH\" value=\"origin/feature/us3-rediger-slet-projekt\" />\n  </component>\n  <component name=\"Git.Settings\">\n    <option name=\"RECENT_BRANCH_BY_REPOSITORY\">\n      <map>\n        <entry key=\"$PROJECT_DIR$\" value=\"main\" />\n      </map>\n    </option>\n    <option name=\"RECENT_GIT_ROOT_PATH\" value=\"$PROJECT_DIR$\" />\n  </component>\n  <component name=\"GitHubPullRequestSearchHistory\">{\n  &quot;lastFilter&quot;: {\n    &quot;state&quot;: &quot;OPEN&quot;,\n    &quot;assignee&quot;: &quot;Bushra1000&quot;\n  }\n}</component>\n  <component name=\"GithubPullRequestsUISettings\">{\n  &quot;selectedUrlAndAccountId&quot;: {\n    &quot;url&quot;: &quot;https://github.com/aishaabdelkarim67-lgtm/SmartProjectPlannerToPatrade.git&quot;,\n    &quot;accountId&quot;: &quot;84d3b176-e550-4cb4-a66d-2c5a94385987&quot;\n  },\n  &quot;recentNewPullRequestHead&quot;: {\n    &quot;server&quot;: {\n      &quot;useHttp&quot;: false,\n      &quot;host&quot;: &quot;github.com&quot;,\n      &quot;port&quot;: null,\n      &quot;suffix&quot;: null\n    },\n    &quot;owner&quot;: &quot;aishaabdelkarim67-lgtm&quot;,\n    &quot;repository&quot;: &quot;SmartProjectPlannerToPatrade&quot;\n  }\n}</component>\n  <component name=\"ProjectColorInfo\">{\n  &quot;associatedIndex&quot;: 4\n}</component>\n  <component name=\"ProjectId\" id=\"3MpR1suxdQuWDsRFCG3gpW3Xv1v\" />\n  <component name=\"ProjectViewState\">\n    <option name=\"hideEmptyMiddlePackages\" value=\"true\" />\n    <option name=\"showLibraryContents\" value=\"true\" />\n  </component>\n  <component name=\"PropertiesComponent\">{\n  &quot;keyToString&quot;: {\n    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,\n    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,\n    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,\n    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,\n    &quot;Spring Boot.SmartProjectPlannerApplication.executor&quot;: &quot;Run&quot;,\n    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,\n    &quot;git-widget-placeholder&quot;: &quot;#15 on feature/us1-opret-projekt&quot;,\n    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,\n    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,\n    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,\n    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,\n    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,\n    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,\n    &quot;project.structure.last.edited&quot;: &quot;Modules&quot;,\n    &quot;project.structure.proportion&quot;: &quot;0.0&quot;,\n    &quot;project.structure.side.proportion&quot;: &quot;0.0&quot;,\n    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;\n  }\n}</component>\n  <component name=\"RunManager\">\n    <configuration name=\"SmartProjectPlannerApplication\" type=\"SpringBootApplicationConfigurationType\" factoryName=\"Spring Boot\" nameIsGenerated=\"true\">\n      <module name=\"SmartProjectPlanner\" />\n      <option name=\"SPRING_BOOT_MAIN_CLASS\" value=\"com.example.smartprojectplanner.SmartProjectPlannerApplication\" />\n      <method v=\"2\">\n        <option name=\"Make\" enabled=\"true\" />\n      </method>\n    </configuration>\n  </component>\n  <component name=\"SharedIndexes\">\n    <attachedChunks>\n      <set>\n        <option value=\"bundled-jdk-30f59d01ecdd-37e91769500f-intellij.indexing.shared.core-IU-261.24374.151\" />\n        <option value=\"bundled-js-predefined-d6986cc7102b-31caf2ab9e3c-JavaScript-IU-261.24374.151\" />\n      </set>\n    </attachedChunks>\n  </component>\n  <component name=\"TaskManager\">\n    <task active=\"true\" id=\"Default\" summary=\"Default task\">\n      <changelist id=\"39d52726-1a77-4b57-a1cc-bb469e0b3dcd\" name=\"Changes\" comment=\"\" />\n      <created>1796045318578</created>\n      <option name=\"number\" value=\"Default\" />\n      <option name=\"presentableId\" value=\"Default\" />\n      <updated>1796045318578</updated>\n      <workItem from=\"1796045320111\" duration=\"302000\" />\n    </task>\n    <task id=\"LOCAL-00001\" summary=\"det her er vores branch for vores model og repository\">\n      <option name=\"closed\" value=\"true\" />\n      <created>1796398027562</created>\n      <option name=\"number\" value=\"00001\" />\n      <option name=\"presentableId\" value=\"LOCAL-00001\" />\n      <option name=\"project\" value=\"LOCAL\" />\n      <updated>1796398027562</updated>\n    </task>\n    <option name=\"localTasksCounter\" value=\"2\" />\n    <servers />\n  </component>\n  <component name=\"TypeScriptGeneratedFilesManager\">\n    <option name=\"version\" value=\"3\" />\n  </component>\n  <component name=\"VcsManagerConfiguration\">\n    <MESSAGE value=\"det her er vores branch for vores model og repository\" />\n    <option name=\"LAST_COMMIT_MESSAGE\" value=\"det her er vores branch for vores model og repository\" />\n  </component>\n</project>
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/.idea/workspace.xml b/.idea/workspace.xml
+--- a/.idea/workspace.xml	(revision 069e5234d9c6b9af5554886551b7a01bc9900b3a)
++++ b/.idea/workspace.xml	(date 1797002655003)
+@@ -5,10 +5,13 @@
+   </component>
+   <component name="ChangeListManager">
+     <list default="true" id="39d52726-1a77-4b57-a1cc-bb469e0b3dcd" name="Changes" comment="">
+-      <change afterPath="$PROJECT_DIR$/src/main/java/com/example/smartprojectplanner/controller/ProjectController.java" afterDir="false" />
++      <change afterPath="$PROJECT_DIR$/src/resources/application.properties" afterDir="false" />
++      <change afterPath="$PROJECT_DIR$/src/resources/static/style.css" afterDir="false" />
++      <change afterPath="$PROJECT_DIR$/src/resources/templates/create-project.html" afterDir="false" />
+       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+-      <change beforePath="$PROJECT_DIR$/src/main/java/com/example/smartprojectplanner/model/Project.java" beforeDir="false" />
+-      <change beforePath="$PROJECT_DIR$/src/main/java/com/example/smartprojectplanner/service/ProjectService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/example/smartprojectplanner/service/ProjectService.java" afterDir="false" />
++      <change beforePath="$PROJECT_DIR$/src/main/java/com/example/smartprojectplanner/SmartProjectPlannerApplication.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/example/smartprojectplanner/SmartProjectPlannerApplication.java" afterDir="false" />
++      <change beforePath="$PROJECT_DIR$/src/main/resources/application.properties" beforeDir="false" />
++      <change beforePath="$PROJECT_DIR$/target/classes/application.properties" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/application.properties" afterDir="false" />
+     </list>
+     <option name="SHOW_DIALOG" value="false" />
+     <option name="HIGHLIGHT_CONFLICTS" value="true" />
+@@ -64,27 +67,36 @@
+     <option name="hideEmptyMiddlePackages" value="true" />
+     <option name="showLibraryContents" value="true" />
+   </component>
+-  <component name="PropertiesComponent">{
+-  &quot;keyToString&quot;: {
+-    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+-    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+-    &quot;Spring Boot.SmartProjectPlannerApplication.executor&quot;: &quot;Run&quot;,
+-    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
+-    &quot;git-widget-placeholder&quot;: &quot;#15 on feature/us1-opret-projekt&quot;,
+-    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+-    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+-    &quot;project.structure.last.edited&quot;: &quot;Modules&quot;,
+-    &quot;project.structure.proportion&quot;: &quot;0.0&quot;,
+-    &quot;project.structure.side.proportion&quot;: &quot;0.0&quot;,
+-    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
++  <component name="PropertiesComponent"><![CDATA[{
++  "keyToString": {
++    "ModuleVcsDetector.initialDetectionPerformed": "true",
++    "RequestMappingsPanelOrder0": "0",
++    "RequestMappingsPanelOrder1": "1",
++    "RequestMappingsPanelWidth0": "75",
++    "RequestMappingsPanelWidth1": "75",
++    "RunOnceActivity.ShowReadmeOnStart": "true",
++    "RunOnceActivity.git.unshallow": "true",
++    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
++    "Spring Boot.SmartProjectPlannerApplication.executor": "Run",
++    "codeWithMe.voiceChat.enabledByDefault": "false",
++    "git-widget-placeholder": "#15 on feature/us1-opret-projekt",
++    "kotlin-language-version-configured": "true",
++    "node.js.detected.package.eslint": "true",
++    "node.js.detected.package.tslint": "true",
++    "node.js.selected.package.eslint": "(autodetect)",
++    "node.js.selected.package.tslint": "(autodetect)",
++    "nodejs_package_manager_path": "npm",
++    "project.structure.last.edited": "Modules",
++    "project.structure.proportion": "0.0",
++    "project.structure.side.proportion": "0.0",
++    "vue.rearranger.settings.migration": "true"
+   }
+-}</component>
++}]]></component>
++  <component name="RecentsManager">
++    <key name="MoveFile.RECENT_KEYS">
++      <recent name="$PROJECT_DIR$/src/resources" />
++    </key>
++  </component>
+   <component name="RunManager">
+     <configuration name="SmartProjectPlannerApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
+       <module name="SmartProjectPlanner" />

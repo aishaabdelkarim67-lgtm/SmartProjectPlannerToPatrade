@@ -1,0 +1,47 @@
+
+<!DOCTYPE html>
+<html lang="da" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Projektoversigt</title>
+</head>
+<body>
+
+<h1>Projekter</h1>
+
+<a th:href="@{/projects/create}">Opret projekt</a>
+
+<form th:action="@{/projects}" method="get">
+    <input type="text" name="search"
+           th:value="${search}"
+           placeholder="Søg efter projekt">
+
+    <button type="submit">Søg</button>
+    <a th:href="@{/projects}">Vis alle</a>
+</form>
+
+<table border="1">
+    <tr>
+        <th>Projektnavn</th>
+        <th>Startdato</th>
+        <th>Deadline</th>
+        <th>Status</th>
+    </tr>
+
+    <tr th:each="project : ${projects}">
+        <td>
+            <a th:href="@{/projects/{id}(id=${project.id})}"
+               th:text="${project.name}"></a>
+        </td>
+        <td th:text="${project.startDate}"></td>
+        <td th:text="${project.deadline}"></td>
+        <td th:text="${project.status}"></td>
+    </tr>
+</table>
+
+<p th:if="${#lists.isEmpty(projects)}">
+    Ingen projekter fundet.
+</p>
+
+</body>
+</html>
