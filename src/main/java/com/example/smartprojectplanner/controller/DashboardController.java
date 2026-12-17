@@ -1,65 +1,59 @@
-
 package com.example.smartprojectplanner.controller;
 
-import com.example.smartprojectplanner.model.Employee;
-import com.example.smartprojectplanner.model.Project;
-import com.example.smartprojectplanner.service.AssignmentService;
-import com.example.smartprojectplanner.service.PlanningService;
-import com.example.smartprojectplanner.service.ProjectService;
-import org.springframework.format.annotation.DateTimeFormat;
+import com.example.smartprojectplanner.model.*;
+import com.example.smartprojectplanner.repository.TaskRepository;
+import com.example.smartprojectplanner.service.*;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.format.annotation.DateTimeFormat;
 
-import java.time.DayOfWeek;
 import java.time.LocalDate;
+import java.time.DayOfWeek;
 import java.time.temporal.TemporalAdjusters;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 @Controller
 public class DashboardController {
 
+    private final ProjectService projectService;
+    private final TaskRepository taskRepository;
     private final PlanningService planningService;
     private final AssignmentService assignmentService;
-    private final ProjectService projectService;
 
-    public DashboardController(
-            PlanningService planningService,
-            AssignmentService assignmentService,
-            ProjectService projectService) {
-
+    public DashboardController(ProjectService projectService,
+                               TaskRepository taskRepository,
+                               PlanningService planningService,
+                               AssignmentService assignmentService) {
+        this.projectService = projectService;
+        this.taskRepository = taskRepository;
         this.planningService = planningService;
         this.assignmentService = assignmentService;
-        this.projectService = projectService;
     }
 
+    // Dashboard
     @GetMapping("/dashboard")
-    public String showDashboard(Model model) {
+    public String dashboard(Model model) {
 
         List<Project> projects = projectService.getAllProjects();
-        List<Project> upcomingProjects = projectService.getUpcomingProjects();
+        List<Task> tasks = taskRepository.findAll();
 
         double totalEstimatedHours = 0;
 
-        for (Project project : projects) {
-            if (project.getEstimatedHours() != null) {
-                totalEstimatedHours += project.getEstimatedHours();
-            }
+        for (Task task : tasks) {
+            totalEstimatedHours += task.getEstimatedHours();
         }
 
-        LocalDate today = LocalDate.now();
-        LocalDate weekStart = today.with(
-                TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY)
-        );
-
-        List<Employee> employees = assignmentService.getAllEmployees();
+        List<Project> upcomingProjects =
+                projectService.getUpcomingProjects();
 
         int overloadedEmployeeCount = 0;
 
-        for (Employee employee : employees) {
+        LocalDate weekStart = LocalDate.now()
+                .with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY));
+
+        for (Employee employee : assignmentService.getAllEmployees()) {
             if (planningService.isOverloaded(employee.getId(), weekStart)) {
                 overloadedEmployeeCount++;
             }
@@ -68,14 +62,15 @@ public class DashboardController {
         model.addAttribute("projectCount", projects.size());
         model.addAttribute("totalEstimatedHours", totalEstimatedHours);
         model.addAttribute("deadlineCount", upcomingProjects.size());
-        model.addAttribute("overloadedEmployeeCount", overloadedEmployeeCount);
         model.addAttribute("upcomingProjects", upcomingProjects);
+        model.addAttribute("overloadedEmployeeCount", overloadedEmployeeCount);
 
         return "dashboard";
     }
 
+    // US10 - Planlægning
     @GetMapping("/planning")
-    public String showPlanning(
+    public String planning(
             @RequestParam(required = false)
             @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
             LocalDate date,
@@ -86,8 +81,7 @@ public class DashboardController {
         }
 
         LocalDate weekStart = date.with(
-                TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY)
-        );
+                TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY));
 
         List<Employee> employees = assignmentService.getAllEmployees();
 
@@ -95,15 +89,13 @@ public class DashboardController {
         Map<Integer, Boolean> overloaded = new HashMap<>();
 
         for (Employee employee : employees) {
-            loads.put(
-                    employee.getId(),
-                    planningService.calculateEmployeeLoad(employee.getId(), weekStart)
-            );
+            loads.put(employee.getId(),
+                    planningService.calculateEmployeeLoad(
+                            employee.getId(), weekStart));
 
-            overloaded.put(
-                    employee.getId(),
-                    planningService.isOverloaded(employee.getId(), weekStart)
-            );
+            overloaded.put(employee.getId(),
+                    planningService.isOverloaded(
+                            employee.getId(), weekStart));
         }
 
         model.addAttribute("date", date);
