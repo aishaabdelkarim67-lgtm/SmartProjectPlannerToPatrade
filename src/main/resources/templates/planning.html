@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="da" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Planlægning</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 40px 20px;
+      background-color: #f4f6f9;
+      font-family: Arial, sans-serif;
+      color: #1f2937;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: auto;
+    }
+
+    h1 {
+      font-size: 24px;
+      font-weight: 600;
+      margin-bottom: 25px;
+    }
+
+    .planning-card {
+      background-color: white;
+      border: 1px solid #d1d5db;
+      border-radius: 14px;
+      padding: 25px;
+      margin-top: 20px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    input {
+      padding: 11px 12px;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      font-size: 14px;
+      background-color: white;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: #243b55;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 10px 16px;
+      background-color: #243b55;
+      color: white;
+      text-decoration: none;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      background-color: #1a2c40;
+    }
+
+    .week-info {
+      background-color: #f4f6f9;
+      padding: 15px;
+      border-radius: 8px;
+      margin-top: 20px;
+      font-size: 14px;
+    }
+
+    .week-info span {
+      font-weight: 600;
+    }
+
+    .table-container {
+      overflow-x: auto;
+      margin-top: 20px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background-color: white;
+      font-size: 14px;
+    }
+
+    th {
+      background-color: #243b55;
+      color: white;
+      text-align: left;
+      padding: 14px;
+      font-weight: 600;
+    }
+
+    td {
+      padding: 14px;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    tbody tr:hover {
+      background-color: #f4f6f9;
+    }
+
+    .status-ok {
+      color: #15803d;
+      font-weight: 600;
+    }
+
+    .status-overloaded {
+      color: #b91c1c;
+      font-weight: 600;
+    }
+
+    .empty-message {
+      color: #64748b;
+      margin-top: 20px;
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 25px 15px;
+      }
+
+      .planning-card {
+        padding: 18px;
+      }
+
+      .form-group input {
+        width: 100%;
+      }
+
+      .btn {
+        width: 100%;
+        margin-top: 10px;
+      }
+
+      th, td {
+        padding: 10px;
+        font-size: 13px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <h1>Planlægning</h1>
+
+  <div class="planning-card">
+
+    <form th:action="@{/planning}" method="get">
+
+      <div class="form-group">
+        <label for="date">Vælg en dag i ugen:</label>
+
+        <input type="date"
+               id="date"
+               name="date"
+               th:value="${date}"
+               required>
+      </div>
+
+      <button class="btn" type="submit">Vis</button>
+
+    </form>
+
+    <div class="week-info">
+      Uge:
+      <span th:text="${weekStart}"></span>
+      til
+      <span th:text="${weekEnd}"></span>
+    </div>
+
+    <div class="table-container">
+
+      <table>
+        <thead>
+        <tr>
+          <th>Medarbejder</th>
+          <th>Tildelte timer</th>
+          <th>Kapacitet</th>
+          <th>Status</th>
+        </tr>
+        </thead>
+
+        <tbody>
+        <tr th:each="e : ${employees}">
+          <td th:text="${e.name}"></td>
+
+          <td th:text="${loads.get(e.id)}"></td>
+
+          <td th:text="${e.weeklyCapacity}"></td>
+
+          <td>
+            <span th:if="${overloaded.get(e.id)}"
+                  class="status-overloaded">
+              Overbelastet
+            </span>
+
+            <span th:unless="${overloaded.get(e.id)}"
+                  class="status-ok">
+              OK
+            </span>
+          </td>
+        </tr>
+        </tbody>
+      </table>
+
+    </div>
+
+    <p class="empty-message"
+       th:if="${#lists.isEmpty(employees)}">
+      Der er ingen medarbejdere at vise.
+    </p>
+
+  </div>
+
+</div>
+
+</body>
+</html>

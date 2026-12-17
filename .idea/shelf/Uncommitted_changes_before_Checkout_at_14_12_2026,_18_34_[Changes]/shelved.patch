@@ -1,0 +1,174 @@
+Index: src/main/resources/application.properties
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+>spring.application.name=SmartProjectPlanner\n\nspring.datasource.url=jdbc:mysql://localhost:3306/smartprojectplannerr\nspring.datasource.username=root\nspring.datasource.password=ZVZ_25_QWG\nspring.datasource.driver-class-name=com.mysql.cj.jdbc.Driver\n
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/src/main/resources/application.properties b/src/main/resources/application.properties
+--- a/src/main/resources/application.properties	(revision 54dd3e097021a384d808ea4406d0f20182b2437e)
++++ b/src/main/resources/application.properties	(date 1797268981037)
+@@ -4,3 +4,6 @@
+ spring.datasource.username=root
+ spring.datasource.password=ZVZ_25_QWG
+ spring.datasource.driver-class-name=com.mysql.cj.jdbc.Driver
++
++spring.jpa.hibernate.ddl-auto=update
++spring.jpa.show-sql=true
+Index: target/classes/templates/tasks.html
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/target/classes/templates/tasks.html b/target/classes/templates/tasks.html
+deleted file mode 100644
+--- a/target/classes/templates/tasks.html	(revision 54dd3e097021a384d808ea4406d0f20182b2437e)
++++ /dev/null	(revision 54dd3e097021a384d808ea4406d0f20182b2437e)
+@@ -1,59 +0,0 @@
+-
+-<!DOCTYPE html>
+-<html lang="da" xmlns:th="http://www.thymeleaf.org">
+-<head>
+-  <meta charset="UTF-8">
+-  <title>Opgaver</title>
+-</head>
+-<body>
+-
+-<h1>Opgaver i delprojekt</h1>
+-
+-<a th:href="@{/subprojects/{id}/tasks/new(id=${subProjectId})}">
+-  Opret ny opgave
+-</a>
+-
+-<div th:each="task : ${tasks}"
+-     th:if="${task.parentTaskId == null}">
+-
+-  <h2 th:text="${task.name}">Opgavens navn</h2>
+-
+-  <a th:href="@{/subprojects/{id}/tasks/new(id=${subProjectId},parentId=${task.id})}">
+-    Tilføj delopgave
+-  </a>
+-
+-  <a th:href="@{/tasks/{id}/edit(id=${task.id})}">
+-    Rediger
+-  </a>
+-
+-  <form th:action="@{/tasks/{id}/delete(id=${task.id})}"
+-        method="post">
+-
+-    <input type="hidden"
+-           name="subProjectId"
+-           th:value="${subProjectId}">
+-
+-    <button type="submit">Slet</button>
+-  </form>
+-
+-  <ul>
+-    <li th:each="subtask : ${tasks}"
+-        th:if="${subtask.parentTaskId != null and subtask.parentTaskId == task.id}">
+-
+-      <span th:text="${subtask.name}">Delopgave</span>
+-
+-      <a th:href="@{/tasks/{id}/edit(id=${subtask.id})}">
+-        Rediger
+-      </a>
+-
+-    </li>
+-  </ul>
+-
+-</div>
+-
+-<p th:if="${#lists.isEmpty(tasks)}">
+-  Der er ingen opgaver i dette delprojekt endnu.
+-</p>
+-
+-</body>
+-</html>
+Index: target/classes/application.properties
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/target/classes/application.properties b/target/classes/application.properties
+deleted file mode 100644
+--- a/target/classes/application.properties	(revision 54dd3e097021a384d808ea4406d0f20182b2437e)
++++ /dev/null	(revision 54dd3e097021a384d808ea4406d0f20182b2437e)
+@@ -1,6 +0,0 @@
+-spring.application.name=SmartProjectPlanner
+-
+-spring.datasource.url=jdbc:mysql://localhost:3306/smartprojectplannerr
+-spring.datasource.username=root
+-spring.datasource.password=ZVZ_25_QWG
+-spring.datasource.driver-class-name=com.mysql.cj.jdbc.Driver
+Index: .idea/workspace.xml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+><?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<project version=\"4\">\n  <component name=\"AutoImportSettings\">\n    <option name=\"autoReloadType\" value=\"SELECTIVE\" />\n  </component>\n  <component name=\"ChangeListManager\">\n    <list default=\"true\" id=\"39d52726-1a77-4b57-a1cc-bb469e0b3dcd\" name=\"Changes\" comment=\"\">\n      <change beforePath=\"$PROJECT_DIR$/.idea/workspace.xml\" beforeDir=\"false\" afterPath=\"$PROJECT_DIR$/.idea/workspace.xml\" afterDir=\"false\" />\n    </list>\n    <option name=\"SHOW_DIALOG\" value=\"false\" />\n    <option name=\"HIGHLIGHT_CONFLICTS\" value=\"true\" />\n    <option name=\"HIGHLIGHT_NON_ACTIVE_CHANGELIST\" value=\"false\" />\n    <option name=\"LAST_RESOLUTION\" value=\"IGNORE\" />\n  </component>\n  <component name=\"FileTemplateManagerImpl\">\n    <option name=\"RECENT_TEMPLATES\">\n      <list>\n        <option value=\"Class\" />\n      </list>\n    </option>\n  </component>\n  <component name=\"Git.Settings\">\n    <option name=\"RECENT_BRANCH_BY_REPOSITORY\">\n      <map>\n        <entry key=\"$PROJECT_DIR$\" value=\"feature/us4-opret-delprojekt\" />\n      </map>\n    </option>\n    <option name=\"RECENT_GIT_ROOT_PATH\" value=\"$PROJECT_DIR$\" />\n  </component>\n  <component name=\"GitHubPullRequestSearchHistory\">{\n  &quot;lastFilter&quot;: {\n    &quot;state&quot;: &quot;OPEN&quot;,\n    &quot;assignee&quot;: &quot;Bushra1000&quot;\n  }\n}</component>\n  <component name=\"GithubPullRequestsUISettings\">{\n  &quot;selectedUrlAndAccountId&quot;: {\n    &quot;url&quot;: &quot;https://github.com/aishaabdelkarim67-lgtm/SmartProjectPlannerToPatrade.git&quot;,\n    &quot;accountId&quot;: &quot;bb7aa777-3ba4-4a52-b57c-5ce658f36e38&quot;\n  }\n}</component>\n  <component name=\"ProjectColorInfo\">{\n  &quot;associatedIndex&quot;: 4\n}</component>\n  <component name=\"ProjectId\" id=\"3MpR1suxdQuWDsRFCG3gpW3Xv1v\" />\n  <component name=\"ProjectViewState\">\n    <option name=\"hideEmptyMiddlePackages\" value=\"true\" />\n    <option name=\"showLibraryContents\" value=\"true\" />\n  </component>\n  <component name=\"PropertiesComponent\"><![CDATA[{\n  \"keyToString\": {\n    \"ModuleVcsDetector.initialDetectionPerformed\": \"true\",\n    \"RunOnceActivity.ShowReadmeOnStart\": \"true\",\n    \"RunOnceActivity.git.unshallow\": \"true\",\n    \"RunOnceActivity.typescript.service.memoryLimit.init\": \"true\",\n    \"Spring Boot.SmartProjectPlannerApplication.executor\": \"Run\",\n    \"codeWithMe.voiceChat.enabledByDefault\": \"false\",\n    \"git-widget-placeholder\": \"feature/us5-opgaver-delopgave\",\n    \"kotlin-language-version-configured\": \"true\",\n    \"node.js.detected.package.eslint\": \"true\",\n    \"node.js.detected.package.tslint\": \"true\",\n    \"node.js.selected.package.eslint\": \"(autodetect)\",\n    \"node.js.selected.package.tslint\": \"(autodetect)\",\n    \"nodejs_package_manager_path\": \"npm\",\n    \"project.structure.last.edited\": \"Modules\",\n    \"project.structure.proportion\": \"0.0\",\n    \"project.structure.side.proportion\": \"0.0\",\n    \"vue.rearranger.settings.migration\": \"true\"\n  }\n}]]></component>\n  <component name=\"RunManager\">\n    <configuration name=\"SmartProjectPlannerApplication\" type=\"SpringBootApplicationConfigurationType\" factoryName=\"Spring Boot\" nameIsGenerated=\"true\">\n      <module name=\"SmartProjectPlanner\" />\n      <option name=\"SPRING_BOOT_MAIN_CLASS\" value=\"com.example.smartprojectplanner.SmartProjectPlannerApplication\" />\n      <method v=\"2\">\n        <option name=\"Make\" enabled=\"true\" />\n      </method>\n    </configuration>\n  </component>\n  <component name=\"SharedIndexes\">\n    <attachedChunks>\n      <set>\n        <option value=\"bundled-jdk-30f59d01ecdd-37e91769500f-intellij.indexing.shared.core-IU-261.24374.151\" />\n        <option value=\"bundled-js-predefined-d6986cc7102b-31caf2ab9e3c-JavaScript-IU-261.24374.151\" />\n      </set>\n    </attachedChunks>\n  </component>\n  <component name=\"TaskManager\">\n    <task active=\"true\" id=\"Default\" summary=\"Default task\">\n      <changelist id=\"39d52726-1a77-4b57-a1cc-bb469e0b3dcd\" name=\"Changes\" comment=\"\" />\n      <created>1796045318578</created>\n      <option name=\"number\" value=\"Default\" />\n      <option name=\"presentableId\" value=\"Default\" />\n      <updated>1796045318578</updated>\n      <workItem from=\"1796045320111\" duration=\"302000\" />\n    </task>\n    <servers />\n  </component>\n  <component name=\"TypeScriptGeneratedFilesManager\">\n    <option name=\"version\" value=\"3\" />\n  </component>\n</project>
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/.idea/workspace.xml b/.idea/workspace.xml
+--- a/.idea/workspace.xml	(revision 54dd3e097021a384d808ea4406d0f20182b2437e)
++++ b/.idea/workspace.xml	(date 1797268393515)
+@@ -5,7 +5,11 @@
+   </component>
+   <component name="ChangeListManager">
+     <list default="true" id="39d52726-1a77-4b57-a1cc-bb469e0b3dcd" name="Changes" comment="">
++      <change beforePath="$PROJECT_DIR$/.idea/dataSources/data_sources_history.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/dataSources/data_sources_history.xml" afterDir="false" />
+       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
++      <change beforePath="$PROJECT_DIR$/src/main/resources/application.properties" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/application.properties" afterDir="false" />
++      <change beforePath="$PROJECT_DIR$/target/classes/application.properties" beforeDir="false" />
++      <change beforePath="$PROJECT_DIR$/target/classes/templates/tasks.html" beforeDir="false" />
+     </list>
+     <option name="SHOW_DIALOG" value="false" />
+     <option name="HIGHLIGHT_CONFLICTS" value="true" />
+@@ -55,7 +59,7 @@
+     "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+     "Spring Boot.SmartProjectPlannerApplication.executor": "Run",
+     "codeWithMe.voiceChat.enabledByDefault": "false",
+-    "git-widget-placeholder": "feature/us5-opgaver-delopgave",
++    "git-widget-placeholder": "#16 on feature/us5-opgaver-delopgave",
+     "kotlin-language-version-configured": "true",
+     "node.js.detected.package.eslint": "true",
+     "node.js.detected.package.tslint": "true",
+Index: .idea/dataSources/data_sources_history.xml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+><DataSourcesHistory>\n  <DataSourceFromHistory isRemovedFromProject=\"true\">\n    <data-source source=\"LOCAL\" name=\"@localhost\" uuid=\"70582e6e-4d7d-4307-a02b-9847a0496f2c\">\n      <database-info product=\"\" version=\"\" jdbc-version=\"\" driver-name=\"\" driver-version=\"\" dbms=\"MYSQL_AURORA\" />\n      <driver-ref>mysql_aurora.aws_wrapper</driver-ref>\n      <synchronize>true</synchronize>\n      <jdbc-driver>software.amazon.jdbc.Driver</jdbc-driver>\n      <jdbc-url>jdbc:aws-wrapper:mysql://localhost:3306</jdbc-url>\n      <secret-storage>master_key</secret-storage>\n      <user-name>root</user-name>\n      <schema-mapping />\n      <working-dir>$ProjectFileDir$</working-dir>\n    </data-source>\n  </DataSourceFromHistory>\n  <DataSourceFromHistory isRemovedFromProject=\"true\">\n    <data-source source=\"LOCAL\" name=\"@localhost\" uuid=\"4ee568ba-ce66-495b-b6fb-264fbeb701f5\">\n      <database-info product=\"\" version=\"\" jdbc-version=\"\" driver-name=\"\" driver-version=\"\" dbms=\"MYSQL_AURORA\" />\n      <driver-ref>mysql_aurora.aws_wrapper</driver-ref>\n      <synchronize>true</synchronize>\n      <jdbc-driver>software.amazon.jdbc.Driver</jdbc-driver>\n      <jdbc-url>jdbc:aws-wrapper:mysql://localhost:3306</jdbc-url>\n      <secret-storage>master_key</secret-storage>\n      <user-name>root</user-name>\n      <schema-mapping />\n      <working-dir>$ProjectFileDir$</working-dir>\n    </data-source>\n  </DataSourceFromHistory>\n</DataSourcesHistory>
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/.idea/dataSources/data_sources_history.xml b/.idea/dataSources/data_sources_history.xml
+--- a/.idea/dataSources/data_sources_history.xml	(revision 54dd3e097021a384d808ea4406d0f20182b2437e)
++++ b/.idea/dataSources/data_sources_history.xml	(date 1797267328461)
+@@ -19,9 +19,29 @@
+       <synchronize>true</synchronize>
+       <jdbc-driver>software.amazon.jdbc.Driver</jdbc-driver>
+       <jdbc-url>jdbc:aws-wrapper:mysql://localhost:3306</jdbc-url>
++      <schema-mapping />
++      <working-dir>$ProjectFileDir$</working-dir>
++    </data-source>
++  </DataSourceFromHistory>
++  <DataSourceFromHistory isRemovedFromProject="true">
++    <data-source source="LOCAL" name="@localhost" uuid="adb1d5b6-76c8-4746-b315-a20e92d3bde9">
++      <database-info product="MySQL" version="26.10.0" jdbc-version="4.2" driver-name="MySQL Connector/J" driver-version="mysql-connector-j-9.7.0 (Revision: 0aade1f13bcc98faf7dda5c02e782481eb291f62)" dbms="MYSQL" exact-version="26.10.0" exact-driver-version="9.7">
++        <extra-name-characters>$</extra-name-characters>
++        <identifier-quote-string>`</identifier-quote-string>
++        <jdbc-catalog-is-schema>true</jdbc-catalog-is-schema>
++      </database-info>
++      <case-sensitivity plain-identifiers="mixed" quoted-identifiers="mixed" />
++      <driver-ref>mysql.8</driver-ref>
++      <synchronize>true</synchronize>
++      <jdbc-driver>com.mysql.cj.jdbc.Driver</jdbc-driver>
++      <jdbc-url>jdbc:mysql://localhost:3306</jdbc-url>
+       <secret-storage>master_key</secret-storage>
+       <user-name>root</user-name>
+-      <schema-mapping />
++      <schema-mapping>
++        <introspection-scope>
++          <node kind="schema" qname="@" />
++        </introspection-scope>
++      </schema-mapping>
+       <working-dir>$ProjectFileDir$</working-dir>
+     </data-source>
+   </DataSourceFromHistory>

@@ -1,0 +1,9 @@
+<changelist name="Uncommitted_changes_before_Checkout_at_14_12_2026,_15_08_[Changes]" date="1797257372557" recycled="true" deleted="true">
+  <option name="PATH" value="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Checkout_at_14_12_2026,_15_08_[Changes]/shelved.patch" />
+  <option name="DESCRIPTION" value="Uncommitted changes before Checkout at 14/12/2026, 15.08 [Changes]" />
+  <binary>
+    <option name="BEFORE_PATH" value="target/classes/com/example/smartprojectplanner/controller/TaskController.class" />
+    <option name="AFTER_PATH" value="target/classes/com/example/smartprojectplanner/controller/TaskController.class" />
+    <option name="SHELVED_PATH" value="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Checkout_at_14_12_2026,_15_08_[Changes]/TaskController.class" />
+  </binary>
+</changelist>
