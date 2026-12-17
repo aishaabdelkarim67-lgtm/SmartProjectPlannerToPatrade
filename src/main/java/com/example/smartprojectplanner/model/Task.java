@@ -1,5 +1,4 @@
 package com.example.smartprojectplanner.model;
-
 import java.time.LocalDate;
 
 public class Task {
@@ -9,19 +8,21 @@ public class Task {
     private String name;
     private LocalDate startDate;
     private LocalDate deadline;
+    private double estimatedHours;
 
 
 
     public Task(){
     }
 
-    public Task( int id, int subProjectId, Integer parentTaskId,String name, LocalDate startDate, LocalDate deadline ) {
-    this.id=id;
-    this.subProjectId=subProjectId;
-    this.parentTaskId=parentTaskId;
-    this.name=name;
-    this.startDate= startDate;
-    this.deadline=deadline;
+    public Task( int id, int subProjectId, Integer parentTaskId,String name, LocalDate startDate, LocalDate deadline, double estimatedHours ) {
+        this.id=id;
+        this.subProjectId=subProjectId;
+        this.parentTaskId=parentTaskId;
+        this.name=name;
+        this.startDate= startDate;
+        this.deadline=deadline;
+        this.estimatedHours= estimatedHours;
     }
 
 
@@ -30,8 +31,8 @@ public class Task {
     }
 
 
-  public int getSubProjectId(){
-    return subProjectId;
+    public int getSubProjectId(){
+        return subProjectId;
     }
 
     public Integer getParentTaskId() {
@@ -49,6 +50,10 @@ public class Task {
 
     public LocalDate getDeadline() {
         return deadline;
+    }
+
+    public double getEstimatedHours() {
+        return estimatedHours;
     }
 
     public void setId(int id){
@@ -74,11 +79,9 @@ public class Task {
     public void setDeadline(LocalDate deadline) {
         this.deadline = deadline;
     }
+
+    public void setEstimatedHours(double estimatedHours) {
+        this.estimatedHours = estimatedHours;
+    }
 }
-
-
-
-
-
-
 

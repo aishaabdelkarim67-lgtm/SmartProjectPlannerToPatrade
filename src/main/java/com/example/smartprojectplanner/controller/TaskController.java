@@ -1,4 +1,3 @@
-
 package com.example.smartprojectplanner.controller;
 
 import com.example.smartprojectplanner.model.Task;
@@ -46,10 +45,18 @@ public class TaskController {
     // Opretter og gemmer en ny opgave
     @PostMapping("/subprojects/{subProjectId}/tasks")
     public String createTask(@PathVariable Integer subProjectId,
-                             @ModelAttribute Task task) {
+                             @ModelAttribute Task task,
+                             Model model) {
 
         task.setSubProjectId(subProjectId);
-        taskService.save(task);
+
+        try {
+            taskService.save(task);
+        } catch (IllegalArgumentException e) {
+            model.addAttribute("error", e.getMessage());
+            model.addAttribute("tasks", taskService.findBySubProjectId(subProjectId));
+            return "create-task";
+        }
 
         return "redirect:/subprojects/" + subProjectId + "/tasks";
     }
@@ -73,10 +80,19 @@ public class TaskController {
     // Opdaterer en eksisterende opgave med de nye oplysninger
     @PostMapping("/tasks/{id}/edit")
     public String updateTask(@PathVariable int id,
-                             @ModelAttribute Task task) {
+                             @ModelAttribute Task task,
+                             Model model) {
 
         task.setId(id);
-        taskService.update(task);
+
+        try {
+            taskService.update(task);
+        } catch (IllegalArgumentException e) {
+            model.addAttribute("error", e.getMessage());
+            model.addAttribute("tasks",
+                    taskService.findBySubProjectId(task.getSubProjectId()));
+            return "edit-task";
+        }
 
         return "redirect:/subprojects/" + task.getSubProjectId() + "/tasks";
     }

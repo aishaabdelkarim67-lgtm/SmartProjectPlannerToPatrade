@@ -1,10 +1,10 @@
-
 package com.example.smartprojectplanner.service;
 
 import com.example.smartprojectplanner.model.Task;
 import com.example.smartprojectplanner.repository.TaskRepository;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @Service
@@ -18,6 +18,7 @@ public class TaskService {
 
     // Opret opgave
     public void save(Task task) {
+        validateEstimateAndDates(task.getEstimatedHours(), task.getStartDate(), task.getDeadline());
         taskRepository.save(task);
     }
 
@@ -38,6 +39,7 @@ public class TaskService {
 
     // Opdater opgave
     public void update(Task task) {
+        validateEstimateAndDates(task.getEstimatedHours(), task.getStartDate(), task.getDeadline());
         taskRepository.update(task);
     }
 
@@ -45,5 +47,14 @@ public class TaskService {
     public void deleteById(int id) {
         taskRepository.deleteById(id);
     }
-}
 
+    // US6: afviser negative timer og slutdato før startdato
+    private void validateEstimateAndDates(double estimatedHours, LocalDate startDate, LocalDate deadline) {
+        if ( estimatedHours < 0) {
+            throw new IllegalArgumentException("Estimerede timer må ikke være negative");
+        }
+        if (startDate != null && deadline != null && deadline.isBefore(startDate)) {
+            throw new IllegalArgumentException("Slutdatoen må ikke ligge før startdatoen");
+        }
+    }
+}

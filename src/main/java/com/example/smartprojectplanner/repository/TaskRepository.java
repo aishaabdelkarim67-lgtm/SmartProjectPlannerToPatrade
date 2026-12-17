@@ -24,6 +24,7 @@ public class TaskRepository {
         task.setName(rs.getString("name"));
         task.setSubProjectId(rs.getInt("sub_project_id"));
         task.setParentTaskId(rs.getObject("parent_task_id", Integer.class)); // null hvis ingen forælder
+        task.setEstimatedHours(rs.getObject("estimated_hours", double.class)); // US6: null hvis ikke angivet
         task.setStartDate(rs.getObject("start_date", LocalDate.class));
         task.setDeadline(rs.getObject("deadline", LocalDate.class));
 
@@ -33,8 +34,8 @@ public class TaskRepository {
     // Opret opgave
     public void save(Task task) {
         String sql = """
-                INSERT INTO task (name, sub_project_id, parent_task_id, start_date, deadline)
-                VALUES (?, ?, ?, ?, ?)
+                INSERT INTO task (name, sub_project_id, parent_task_id, estimated_hours, start_date, deadline)
+                VALUES (?, ?, ?, ?, ?, ?)
                 """;
 
         jdbcTemplate.update(
@@ -42,6 +43,7 @@ public class TaskRepository {
                 task.getName(),
                 task.getSubProjectId(),
                 task.getParentTaskId(),
+                task.getEstimatedHours(),
                 task.getStartDate(),
                 task.getDeadline()
         );
@@ -76,7 +78,8 @@ public class TaskRepository {
     public void update(Task task) {
         String sql = """
                 UPDATE task
-                SET name = ?, sub_project_id = ?, parent_task_id = ?, start_date = ?, deadline = ?
+                SET name = ?, sub_project_id = ?, parent_task_id = ?,
+                    estimated_hours = ?, start_date = ?, deadline = ?
                 WHERE id = ?
                 """;
 
@@ -85,6 +88,7 @@ public class TaskRepository {
                 task.getName(),
                 task.getSubProjectId(),
                 task.getParentTaskId(),
+                task.getEstimatedHours(),
                 task.getStartDate(),
                 task.getDeadline(),
                 task.getId()
