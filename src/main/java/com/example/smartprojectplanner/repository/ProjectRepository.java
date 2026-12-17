@@ -1,3 +1,4 @@
+
 package com.example.smartprojectplanner.repository;
 
 import com.example.smartprojectplanner.model.Project;
@@ -61,11 +62,20 @@ public class ProjectRepository {
 
         return jdbcTemplate.query(sql, projectRowMapper);
     }
-    public List<Project> searchByName(String name) {
-        String sql = "SELECT * FROM projects WHERE name LIKE ?";
 
-        return jdbcTemplate.query(sql, projectRowMapper, "%" + name + "%");
+    public List<Project> searchByName(String name) {
+        String sql = """
+                SELECT * FROM projects
+                WHERE LOWER(name) LIKE LOWER(?)
+                """;
+
+        return jdbcTemplate.query(
+                sql,
+                projectRowMapper,
+                "%" + name + "%"
+        );
     }
+
     public Project findById(int id) {
         String sql = "SELECT * FROM projects WHERE id = ?";
 
@@ -102,19 +112,5 @@ public class ProjectRepository {
         String sql = "DELETE FROM projects WHERE id = ?";
 
         jdbcTemplate.update(sql, id);
-    }
-
-    public List<Project> searchByName(String search){
-        String sql = """
-                SELECT *
-                        FROM projects
-                        WHERE LOWER(name) LIKE LOWER(?)
-                        """;
-        return jdbcTemplate.query(
-                sql,
-                projectRowMapper,
-                "%" +search +"%"
-        );
-
     }
 }
