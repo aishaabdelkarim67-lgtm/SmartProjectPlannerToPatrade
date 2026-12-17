@@ -1,3 +1,4 @@
+
 package com.example.smartprojectplanner.service;
 
 import com.example.smartprojectplanner.model.Assignment;
@@ -17,14 +18,15 @@ public class PlanningService {
     private final AssignmentRepository assignmentRepository;
     private final TaskRepository taskRepository;
 
-    public PlanningService(EmployeeRepository employeeRepository, AssignmentRepository assignmentRepository,
+    public PlanningService(EmployeeRepository employeeRepository,
+                           AssignmentRepository assignmentRepository,
                            TaskRepository taskRepository) {
         this.employeeRepository = employeeRepository;
         this.assignmentRepository = assignmentRepository;
         this.taskRepository = taskRepository;
     }
 
-    // Dette er til US10, som beregner medarbejderens samlede tildelte timer for den valgte uge
+    // US10: Beregn medarbejderens samlede tildelte timer for ugen
     public double calculateEmployeeLoad(int employeeId, LocalDate weekStart) {
         LocalDate weekEnd = weekStart.plusDays(6);
         double total = 0;
@@ -40,7 +42,7 @@ public class PlanningService {
         return total;
     }
 
-    // Dette er til US10, som sammenligner tildelte timer med den ugentlige kapacitet
+    // US10: Kontroller om medarbejderen er overbelastet
     public boolean isOverloaded(int employeeId, LocalDate weekStart) {
         Employee employee = employeeRepository.findById(employeeId);
 
@@ -48,15 +50,40 @@ public class PlanningService {
             return false;
         }
 
-        return calculateEmployeeLoad(employeeId, weekStart) > employee.getWeeklyCapacity();
+        return calculateEmployeeLoad(employeeId, weekStart)
+                > employee.getWeeklyCapacity();
     }
 
-    // Opgaven tæller med, hvis dens periode overlapper ugen
+    // US12: Sammenlign tildelte timer med kapacitet
+    public boolean isOverloaded(double assignedHours, double capacity) {
+        return assignedHours > capacity;
+    }
+
+    // US12: Beregn antal timer over kapaciteten
+    public double calculateOverload(double assignedHours, double capacity) {
+        if (isOverloaded(assignedHours, capacity)) {
+            return assignedHours - capacity;
+        }
+
+        return 0;
+    }
+
+    // US12: Vis advarsel ved overbelastning
+    public String getOverloadWarning(double assignedHours, double capacity) {
+        if (isOverloaded(assignedHours, capacity)) {
+            return "Medarbejderen er overbelastet";
+        }
+
+        return "";
+    }
+
+    // Kontroller om opgaven overlapper den valgte uge
     private boolean overlapsWeek(Task task, LocalDate weekStart, LocalDate weekEnd) {
         if (task.getStartDate() == null || task.getDeadline() == null) {
             return false;
         }
 
-        return !task.getStartDate().isAfter(weekEnd) && !task.getDeadline().isBefore(weekStart);
+        return !task.getStartDate().isAfter(weekEnd)
+                && !task.getDeadline().isBefore(weekStart);
     }
 }
