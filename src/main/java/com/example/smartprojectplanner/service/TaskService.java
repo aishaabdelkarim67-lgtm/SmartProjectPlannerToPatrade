@@ -6,6 +6,7 @@ import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
 import java.util.List;
+import java.time.DayOfWeek;
 
 @Service
 public class TaskService {
@@ -59,15 +60,45 @@ public class TaskService {
     }
 
     //US7
-    public double calculateTotalHours(int subProjectId){
-            double totalHours= 0;
-            for(Task task: taskRepository.findBySubProjectId(subProjectId)){
-                totalHours+= task.getEstimatedHours();
 
-            }
-            return totalHours;
+    public double calculateTotalHours(int subProjectId) {
+        double totalHours = 0;
+        for (Task task : taskRepository.findBySubProjectId(subProjectId)) {
+            totalHours += task.getEstimatedHours();
+
+        }
+        return totalHours;
+    }
+
+    public Double calculateDailyHours(Task task) {
+
+        LocalDate start = task.getStartDate();
+        LocalDate end = task.getDeadline();
+
+        if (start == null || end == null || end.isBefore(start)) {
+            return null;
         }
 
+        int workingDays = 0;
 
+        for (LocalDate date = start; !date.isAfter(end); date = date.plusDays(1)) {
+            if (date.getDayOfWeek() !=DayOfWeek.SATURDAY
+                && date.getDayOfWeek() != DayOfWeek.SUNDAY){
 
+                workingDays++;
+            }
+        }
+
+        if (workingDays == 0) {
+
+            return null;
+        }
+
+        return task.getEstimatedHours() / workingDays;
+
+    }
 }
+
+
+
+

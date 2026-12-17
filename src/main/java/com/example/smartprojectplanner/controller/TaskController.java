@@ -5,6 +5,8 @@ import com.example.smartprojectplanner.service.TaskService;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
+import java.util.Map;
+import java.util.HashMap;
 
 @Controller
 public class TaskController {
@@ -23,9 +25,18 @@ public class TaskController {
         model.addAttribute("subProjectId", subProjectId);
         model.addAttribute("tasks", taskService.findBySubProjectId(subProjectId));
 
-    // Beregner samlede timer
 
-       model.addAttribute("totalHour",taskService.calculateTotalHours(subProjectId));
+
+        model.addAttribute("totalHour",taskService.calculateTotalHours(subProjectId));
+
+        Map<Integer, Double> dailyHours = new HashMap<>();
+
+        for(Task task : taskService.findBySubProjectId(subProjectId)){
+            dailyHours.put(task.getId(),
+                    taskService.calculateDailyHours(task));
+        }
+
+       model.addAttribute("dailyHours", dailyHours);
 
         return "tasks";
     }

@@ -48,7 +48,6 @@ public class TaskRepository {
                 task.getDeadline()
         );
     }
-
     // Hent alle opgaver
     public List<Task> findAll() {
         return jdbcTemplate.query("SELECT * FROM task", taskRowMapper);
