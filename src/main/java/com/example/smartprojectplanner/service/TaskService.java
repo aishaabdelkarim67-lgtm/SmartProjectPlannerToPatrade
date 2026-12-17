@@ -50,11 +50,24 @@ public class TaskService {
 
     // US6: afviser negative timer og slutdato før startdato
     private void validateEstimateAndDates(double estimatedHours, LocalDate startDate, LocalDate deadline) {
-        if ( estimatedHours < 0) {
+        if (estimatedHours < 0) {
             throw new IllegalArgumentException("Estimerede timer må ikke være negative");
         }
         if (startDate != null && deadline != null && deadline.isBefore(startDate)) {
             throw new IllegalArgumentException("Slutdatoen må ikke ligge før startdatoen");
         }
     }
+
+    //US7
+    public double calculateTotalHours(int subProjectId){
+            double totalHours= 0;
+            for(Task task: taskRepository.findBySubProjectId(subProjectId)){
+                totalHours+= task.getEstimatedHours();
+
+            }
+            return totalHours;
+        }
+
+
+
 }

@@ -23,6 +23,10 @@ public class TaskController {
         model.addAttribute("subProjectId", subProjectId);
         model.addAttribute("tasks", taskService.findBySubProjectId(subProjectId));
 
+    // Beregner samlede timer
+
+       model.addAttribute("totalHour",taskService.calculateTotalHours(subProjectId));
+
         return "tasks";
     }
 

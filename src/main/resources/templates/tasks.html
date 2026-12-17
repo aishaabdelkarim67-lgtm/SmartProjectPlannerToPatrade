@@ -1,155 +1,263 @@
+
 <!DOCTYPE html>
 <html lang="da" xmlns:th="http://www.thymeleaf.org">
 <head>
-  <meta charset="UTF-8">
-  <title>Opgaver</title>
+    <meta charset="UTF-8">
+    <title>Opgaver</title>
 
-  <style>
-    *{
-      box-sizing: border-box;
-    }
+    <style>
+      *{
+        box-sizing: border-box;
+      }
 
-    body{
-      margin: 0;
-      padding: 40px 20px;
-      background-color:#f4f6f9;
-      font-family: Arial, sans-serif;
-      color: #1f2937;
+      body{
+        margin: 0;
+        padding: 40px 20px;
+        background-color:#f4f6f9;
+        font-family: Arial, sans-serif;
+        color: #1f2937;
 
-    }
-    .container{
-      max-width: 900px;
-      margin: auto;
-    }
-    h1{
-      font-size:24px;
-      font-weight: 600;
-      margin-bottom: 25px;
+      }
+      .container{
+        max-width: 900px;
+        margin: auto;
+      }
+      h1{
+        font-size:24px;
+        font-weight: 600;
+        margin-bottom: 25px;
 
-    }
-    h2{
-      font-size:19px;
-      margin-top: 0;
-    }
-    .task-card{
-      background-color:white;
-      border:1px solid #d1d5db;
-      border-radius: 14px;
-      padding: 25px;
-      margin-top: 20px;
-    }
-    .btn{
-      display:inline-block;
-      padding:10px 16px;
-      background-color:#243b55;
-      color:white;
-      text-decoration: none;
-      border-radius: 8px;
-      font-size: 14px;
-    }
-    .btn.hover{
-      background-color:#1a2c40;
-    }
-    .edit-btn{
-      display: inline-block;
-      padding: 10px 16px;
-      background-color: #e8edf3;
-      color: #334155;
-      text-decoration: none;
-      border-radius: 8px;
-      font-size: 14px;
+      }
+      h2{
+        font-size:19px;
+        margin-top: 0;
+      }
+      .task{
+        background-color:white;
+        border:1px solid #d1d5db;
+        border-radius: 14px;
+        padding: 25px;
+        margin-top: 20px;
+      }
+      .btn{
+        display:inline-block;
+        padding:10px 16px;
+        background-color:#243b55;
+        color:white;
+        text-decoration: none;
+        border-radius: 8px;
+        font-size: 14px;
+      }
+      .btn:hover{
+        background-color:#1a2c40;
+      }
+      .edit-btn{
+        display: inline-block;
+        padding: 10px 16px;
+        background-color: #e8edf3;
+        color: #334155;
+        text-decoration: none;
+        border-radius: 8px;
+        font-size: 14px;
 
-    }
-    .delete-btn{
-      padding: 10px 16px;
-      background-color:#fee2e2;
-      color:#b91c1c;
-      border:#b91c1c;
-      border: none;
-      border-radius:8px;
-      font-size: 14px;
-      cursor: pointer;
-    }
-    form{
-      display: inline-block;
-    }
+      }
+      .delete-btn{
+        padding: 10px 16px;
+        background-color:#fee2e2;
+        color:#b91c1c;
+        border:#b91c1c;
+        border-radius:8px;
+        font-size: 14px;
+        cursor: pointer;
+      }
+      .task-info{
+        list-style: none;
+        padding: 15px;
+        background-color:#f4f6f9;
+        border-radius: 8px;
+      }
+      .task-info li{
+        display:flex;
+        justify-content: space-between;
+        padding: 6px 0;
+        font-size: 14px;
+      }
+      .task-info span{
+        font-weight: 600;
+      }
+      .task-actions{
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap:wrap;
+        margin-top: 20px;
+      }
 
-    u1{
-      list-style: none;
-      padding: 0;
-      margin-top: 20px;
-    }
+      .task-actions form{
+        margin: 0;
 
-    li{
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding:12px;
-      margin-bottom: 10px;
-      background-color: #f4f6f9;
-      border-radius:8px ;
-    }
+      }
+      .subtasks{
+        list-style:none;
+        padding: 0;
+        margin-top: 20px;
+      }
+      .subtask{
+        background-color:#f4f6f9;
+        padding: 15px;
+        border-radius: 8px;
+        margin-bottom:12px;
+      }
+      .subtask-name{
+        font-size: 16px;
+        margin-top:0;
 
-  </style>
+      }
+      .empty-message{
+        color:#64748b;
+        margin-top: 25px;
+
+      }
+      form{
+        display: inline-block;
+      }
+      .total-card{
+        background-color:white;
+        border: 1px solid #d1d5db;
+        border-radius: 14px;
+        padding: 25px;
+        margin: 20px;
+      }
+      .total-label{
+        font-size:15px;
+        color:#64748b;
+        margin-bottom:10px;
+
+      }
+
+       .total-hours{
+           font-size:30px;
+           font-weight:600;
+           color: #243b55;
+
+       }
+   </style>
 </head>
 <body>
 
 <div class="container">
+
 <h1>Opgaver i delprojekt</h1>
+
+<div class="total-card">
+  <div class="total-label">
+    Samlet estimeret tidsforbrug
+</div>
+
+  <div class="total-hours">
+    <span th:text="${totalHours}">0</span>
+    timer
+  </div>
+
+</div>
 
 <a class="btn"
    th:href="@{/subprojects/{id}/tasks/new(id=${subProjectId})}">
-   Opret ny opgave
+  Opret ny opgave
 </a>
 
-<div class="task.card"
+<div class="task"
      th:each="task : ${tasks}"
      th:if="${task.parentTaskId == null}">
 
-  <h2 th:text="${task.name}">Opgavens navn</h2>
+    <h2 th:text="${task.name}">Opgavens navn</h2>
 
-  <a class="btn"
-     th:href="@{/subprojects/{id}/tasks/new(id=${subProjectId},parentId=${task.id})}">
-     Tilføj delopgave
-  </a>
+    <ul class="task-info">
+        <li>
+            Estimerede timer:
+            <span th:text="${task.estimatedHours != null ? task.estimatedHours + ' t' : '-'}"></span>
+        </li>
 
-  <a class="edit-btn"
-     th:href="@{/tasks/{id}/edit(id=${task.id})}">
-     Rediger
-  </a>
+        <li>
+            Startdato:
+            <span th:text="${task.startDate != null ? #temporals.format(task.startDate, 'dd-MM-yyyy') : '-'}"></span>
+        </li>
 
-  <form th:action="@{/tasks/{id}/delete(id=${task.id})}"
-        method="post">
+        <li>
+            Slutdato:
+            <span th:text="${task.deadline != null ? #temporals.format(task.deadline, 'dd-MM-yyyy') : '-'}"></span>
+        </li>
+    </ul>
 
-    <input type="hidden"
-           name="subProjectId"
-           th:value="${subProjectId}">
+    <div class="task-actions">
 
-    <button class ="delete-btn" type="submit">
-      Slet
-    </button>
-  </form>
+        <a class="btn"
+           th:href="@{/subprojects/{id}/tasks/new(id=${subProjectId},parentId=${task.id})}">
+           Tilføj delopgave
+        </a>
 
-  <ul>
-    <li th:each="subtask : ${tasks}"
-        th:if="${subtask.parentTaskId != null and subtask.parentTaskId == task.id}">
+        <a class="edit-btn"
+           th:href="@{/tasks/{id}/edit(id=${task.id})}">
+          Rediger opgave
+        </a>
 
-      <span th:text="${subtask.name}">Delopgave</span>
+        <form th:action="@{/tasks/{id}/delete(id=${task.id})}"
+              method="post">
+            <input type="hidden"
+                   name="subProjectId"
+                   th:value="${subProjectId}">
+            <button class="delete-btn" type="submit">Slet</button>
+        </form>
 
-      <a th:href="@{/tasks/{id}/edit(id=${subtask.id})}">
-        Rediger
-      </a>
+    </div>
 
-    </li>
-  </ul>
+    <ul class="subtasks">
+
+        <li class="subtask"
+            th:each="subtask : ${tasks}"
+            th:if="${subtask.parentTaskId != null and subtask.parentTaskId == task.id}">
+
+            <h3 class="subtask-name" th:text="${subtask.name}">Delopgave</h3>
+
+            <ul class="task-info">
+                <li>
+                    Estimerede timer:
+                    <span th:text="${subtask.estimatedHours != null ? subtask.estimatedHours + ' t' : '-'}"></span>
+                </li>
+
+                <li>
+                    Startdato:
+                    <span th:text="${subtask.startDate != null ? #temporals.format(subtask.startDate, 'dd-MM-yyyy') : '-'}"></span>
+                </li>
+
+                <li>
+                    Slutdato:
+                    <span th:text="${subtask.deadline != null ? #temporals.format(subtask.deadline, 'dd-MM-yyyy') : '-'}"></span>
+                </li>
+            </ul>
+
+            <a class="edit-btn"
+               th:href="@{/tasks/{id}/edit(id=${subtask.id})}">
+                Rediger delopgave
+            </a>
+
+        </li>
+
+    </ul>
 
 </div>
 
-<p class="empty-messege"
-   th:if="${#lists.isEmpty(tasks)}">
-  Der er endnu ingen opgaver i dette delprojekt.
+<p class="empty-message"
+        th:if="${#lists.isEmpty(tasks)}">
+
+  Der er ingen opgaver endnu.
 </p>
 
+
+
+
+
 </div>
+
 </body>
 </html>
