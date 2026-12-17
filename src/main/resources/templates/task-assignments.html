@@ -3,61 +3,162 @@
 <html lang="da" xmlns:th="http://www.thymeleaf.org">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
   <title>Medarbejdertildelinger</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 40px 20px;
+      background-color: #f4f6f9;
+      font-family: Arial, sans-serif;
+      color: #1f2937;
+    }
+
+    .form-card {
+      max-width: 600px;
+      margin: 40px auto;
+      padding: 30px;
+      background-color: white;
+      border: 1px solid #d1d5db;
+      border-radius: 14px;
+    }
+
+    h1 {
+      margin-top: 0;
+      margin-bottom: 25px;
+      font-size: 24px;
+      font-weight: 600;
+    }
+
+    h2 {
+      font-size: 18px;
+      font-weight: 500;
+      color: #64748b;
+      margin-bottom: 20px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+      margin-bottom: 20px;
+    }
+
+    th {
+      padding: 12px;
+      background-color: #243b55;
+      color: white;
+      text-align: left;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    td {
+      padding: 12px;
+      border-bottom: 1px solid #d1d5db;
+      font-size: 14px;
+    }
+
+    tbody tr:hover {
+      background-color: #f4f6f9;
+    }
+
+    td[colspan="2"] {
+      text-align: center;
+      color: #64748b;
+      padding: 20px 10px;
+    }
+
+    .actions a {
+      display: inline-block;
+      margin-top: 20px;
+      color: #243b55;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    .actions a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 600px) {
+      .form-card {
+        padding: 20px;
+      }
+
+      th, td {
+        padding: 10px;
+        font-size: 13px;
+      }
+    }
+  </style>
 </head>
+
 <body>
 
-<h1>Medarbejdere på opgaven</h1>
+<div class="form-card">
 
-<h2 th:text="${task.name}">Opgavens navn</h2>
+  <h1>Medarbejdere på opgaven</h1>
 
-<table border="1">
+  <h2 th:text="${task.name}">Opgavens navn</h2>
 
-  <thead>
-  <tr>
-    <th>Medarbejder</th>
-    <th>Tildelte timer</th>
-  </tr>
-  </thead>
+  <table>
 
-  <tbody>
+    <thead>
+    <tr>
+      <th>Medarbejder</th>
+      <th>Tildelte timer</th>
+    </tr>
+    </thead>
 
-  <tr th:each="assignment : ${assignments}">
+    <tbody>
 
-    <td>
-            <span th:each="employee : ${employees}"
-                  th:if="${employee.id == assignment.employeeId}"
-                  th:text="${employee.name}">
-            </span>
-    </td>
+    <tr th:each="assignment : ${assignments}">
 
-    <td th:text="${assignment.assignedHours} + ' timer'">
-      0 timer
-    </td>
+      <td>
+        <span th:each="employee : ${employees}"
+              th:if="${employee.id == assignment.employeeId}"
+              th:text="${employee.name}">
+        </span>
+      </td>
 
-  </tr>
+      <td th:text="${assignment.assignedHours} + ' timer'">
+        0 timer
+      </td>
 
-  <tr th:if="${#lists.isEmpty(assignments)}">
-    <td colspan="2">
-      Ingen medarbejdere er tildelt denne opgave endnu.
-    </td>
-  </tr>
+    </tr>
 
-  </tbody>
+    <tr th:if="${#lists.isEmpty(assignments)}">
+      <td colspan="2">
+        Ingen medarbejdere er tildelt denne opgave endnu.
+      </td>
+    </tr>
 
-</table>
+    </tbody>
 
-<br>
+  </table>
 
-<a th:href="@{/tasks/{id}/assign(id=${task.id})}">
-  Tildel en medarbejder
-</a>
+  <div class="actions">
 
-<br><br>
+    <a th:href="@{/tasks/{id}/assign(id=${task.id})}">
+      + Tildel en medarbejder
+    </a>
 
-<a th:href="@{/subprojects/{id}/tasks(id=${task.subProjectId})}">
-  Tilbage til opgaver
-</a>
+    <br>
+
+    <a th:href="@{/subprojects/{id}/tasks(id=${task.subProjectId})}">
+      Tilbage til opgaver
+    </a>
+
+  </div>
+
+</div>
 
 </body>
 </html>
