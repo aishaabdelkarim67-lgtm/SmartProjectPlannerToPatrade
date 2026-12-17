@@ -2,8 +2,8 @@ package com.example.smartprojectplanner.model;
 
 public class Assignment {
     private int id;
-    private int taskId;
-    private int employeeId;
+    private Integer taskId;
+    private Integer employeeId;
     private double assignedHours;
 
 
@@ -11,7 +11,7 @@ public Assignment(){
 
 }
 
-public Assignment( int id, int taskId, int employeeId, double assignedHours){
+public Assignment( int id, Integer taskId, Integer employeeId, double assignedHours){
     this.id=id;
     this.taskId= taskId;
     this.employeeId= employeeId;
@@ -22,11 +22,11 @@ public Assignment( int id, int taskId, int employeeId, double assignedHours){
         return id;
     }
 
-    public int getTaskId() {
+    public Integer getTaskId() {
         return taskId;
     }
 
-    public int getEmployeeId() {
+    public Integer getEmployeeId() {
         return employeeId;
     }
 
@@ -38,11 +38,11 @@ public Assignment( int id, int taskId, int employeeId, double assignedHours){
         this.id = id;
     }
 
-    public void setTaskId(int taskId) {
+    public void setTaskId(Integer taskId) {
         this.taskId = taskId;
     }
 
-    public void setEmployeeId(int employeeId) {
+    public void setEmployeeId(Integer employeeId) {
         this.employeeId = employeeId;
     }
 
