@@ -1,0 +1,137 @@
+
+<!DOCTYPE html>
+<html lang="da" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medarbejdere - Patrade</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 40px 20px;
+            background: #f4f6f9;
+            font-family: Arial, sans-serif;
+            color: #1f2937;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 30px auto;
+            padding: 30px;
+            background: white;
+            border: 1px solid #d1d5db;
+            border-radius: 12px;
+        }
+
+        h1 {
+            color: #142d50;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th {
+            background: #243b55;
+            color: white;
+            text-align: left;
+        }
+
+        th, td {
+            padding: 14px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        select, button {
+            padding: 12px;
+            border-radius: 6px;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        select {
+            border: 1px solid #ccc;
+        }
+
+        button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        a {
+            display: inline-block;
+            margin-top: 20px;
+            color: #243b55;
+            text-decoration: none;
+        }
+
+        .assignment {
+            margin-top: 35px;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Medarbejdere</h1>
+
+    <h2>Oversigt over medarbejdere</h2>
+
+    <table>
+        <thead>
+        <tr>
+            <th>Navn</th>
+            <th>Kompetence</th>
+            <th>Ugentlig kapacitet</th>
+        </tr>
+        </thead>
+
+        <tbody>
+        <tr th:each="employee : ${employees}">
+            <td th:text="${employee.name}"></td>
+            <td th:text="${employee.competence}"></td>
+            <td th:text="${employee.weeklyCapacity} + ' timer'"></td>
+        </tr>
+
+        <tr th:if="${#lists.isEmpty(employees)}">
+            <td colspan="3">Ingen medarbejdere fundet.</td>
+        </tr>
+        </tbody>
+    </table>
+
+    <div class="assignment">
+
+        <h2>Tildel medarbejder</h2>
+
+        <p>Vælg en opgave, hvor du vil tildele en medarbejder.</p>
+
+        <div th:each="task : ${tasks}">
+            <p>
+                <strong th:text="${task.name}"></strong>
+                <a th:href="@{/tasks/{id}/assign(id=${task.id})}">
+                    Tildel medarbejder
+                </a>
+            </p>
+        </div>
+
+    </div>
+
+    <a th:href="@{/}">Tilbage til forsiden</a>
+
+</div>
+
+</body>
+</html>
