@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="da" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+  <title>Forside - Patrade</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #f4f6f9;
+      color: #1f2937;
+    }
+
+    .layout {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      width: 220px;
+      padding: 25px 18px;
+      background-color: #142d50;
+      color: white;
+    }
+
+    .sidebar h2 {
+      margin: 0;
+    }
+
+    .sidebar p {
+      color: #cbd5e1;
+      font-size: 12px;
+    }
+
+    .sidebar a {
+      display: block;
+      margin-top: 12px;
+      padding: 12px;
+      color: white;
+      text-decoration: none;
+      border-radius: 6px;
+    }
+
+    .sidebar a.active {
+      background-color: #2563eb;
+    }
+
+    .sidebar a:hover {
+      background-color: #2563eb;
+    }
+
+    .content {
+      flex: 1;
+      padding: 35px;
+      min-width: 0;
+    }
+
+    .header {
+      margin-bottom: 30px;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: 28px;
+    }
+
+    .welcome-text {
+      color: #64748b;
+      font-size: 16px;
+    }
+
+    .welcome-card {
+      background-color: white;
+      border: 1px solid #d1d5db;
+      border-radius: 12px;
+      padding: 35px;
+      margin-bottom: 25px;
+    }
+
+    .welcome-card h2 {
+      color: #142d50;
+      margin-top: 0;
+    }
+
+    .welcome-card p {
+      color: #64748b;
+      line-height: 1.6;
+    }
+
+    .section-title {
+      margin-bottom: 18px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(
+                auto-fit,
+                minmax(220px, 1fr)
+            );
+      gap: 20px;
+    }
+
+    .card {
+      background-color: white;
+      border: 1px solid #d1d5db;
+      border-radius: 12px;
+      padding: 25px;
+      text-decoration: none;
+      color: #1f2937;
+      transition: 0.2s;
+    }
+
+    .card:hover {
+      border-color: #2563eb;
+      transform: translateY(-3px);
+    }
+
+    .card h3 {
+      color: #142d50;
+      margin-top: 0;
+    }
+
+    .card p {
+      color: #64748b;
+      line-height: 1.5;
+    }
+
+    .card-button {
+      display: inline-block;
+      margin-top: 12px;
+      background-color: #2563eb;
+      color: white;
+      padding: 10px 16px;
+      border-radius: 6px;
+      text-decoration: none;
+    }
+
+    @media(max-width: 700px) {
+      .layout {
+        flex-direction: column;
+      }
+
+      .sidebar {
+        width: 100%;
+      }
+
+      .content {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="layout">
+
+  <aside class="sidebar">
+
+    <h2>Patrade</h2>
+    <p>Smart Project Planner</p>
+
+    <a th:href="@{/}" class="active">
+      Forside
+    </a>
+
+    <a th:href="@{/dashboard}">
+      Dashboard
+    </a>
+
+    <a th:href="@{/projects}">
+      Projekter
+    </a>
+
+    <a th:href="@{/planning}">
+      Planlægning
+    </a>
+
+  </aside>
+
+  <main class="content">
+
+    <div class="header">
+      <h1>Velkommen til Smart Project Planner</h1>
+
+      <p class="welcome-text">
+        Administrer dine projekter, opgaver og medarbejdere
+        ét samlet sted.
+      </p>
+    </div>
+
+    <div class="welcome-card">
+
+      <h2>Smart Project Planner</h2>
+
+      <p>
+        Velkommen til Patrades projektstyringssystem.
+        Her kan du få overblik over dine projekter,
+        administrere opgaver og planlægge medarbejdernes
+        arbejdsbelastning.
+      </p>
+
+      <p>
+        Vælg en af mulighederne nedenfor for at komme i gang.
+      </p>
+
+    </div>
+
+    <h2 class="section-title">Hvad vil du arbejde med?</h2>
+
+    <div class="cards">
+
+      <a th:href="@{/dashboard}" class="card">
+
+        <h3>Dashboard</h3>
+
+        <p>
+          Få et samlet overblik over projekter,
+          deadlines og medarbejderbelastning.
+        </p>
+
+        <span class="card-button">
+                    Åbn dashboard
+                </span>
+
+      </a>
+
+      <a th:href="@{/projects}" class="card">
+
+        <h3>Projekter</h3>
+
+        <p>
+          Se eksisterende projekter, opret nye
+          projekter og rediger projektinformation.
+        </p>
+
+        <span class="card-button">
+                    Se projekter
+                </span>
+
+      </a>
+
+      <a th:href="@{/planning}" class="card">
+
+        <h3>Planlægning</h3>
+
+        <p>
+          Se medarbejdernes arbejdsbelastning
+          og planlæg arbejdet.
+        </p>
+
+        <span class="card-button">
+                    Åbn planlægning
+                </span>
+
+      </a>
+
+    </div>
+
+  </main>
+
+</div>
+
+</body>
+</html>
