@@ -8,6 +8,6 @@ public class EmployeeController {
 
     @GetMapping("/employees")
     public String employees() {
-        return "assig-employee";
+        return "assign-employee";
     }
 }
