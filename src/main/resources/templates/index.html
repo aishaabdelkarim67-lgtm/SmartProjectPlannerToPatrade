@@ -2,8 +2,7 @@
 <html lang="da" xmlns:th="http://www.thymeleaf.org">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport"
-        content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <title>Forside - Patrade</title>
 
@@ -29,6 +28,7 @@
       padding: 25px 18px;
       background-color: #142d50;
       color: white;
+      flex-shrink: 0;
     }
 
     .sidebar h2 {
@@ -82,7 +82,7 @@
       border: 1px solid #d1d5db;
       border-radius: 12px;
       padding: 35px;
-      margin-bottom: 25px;
+      margin-bottom: 35px;
     }
 
     .welcome-card h2 {
@@ -96,26 +96,29 @@
     }
 
     .section-title {
-      margin-bottom: 18px;
+      margin-bottom: 25px;
     }
 
+    /* De tre kasser */
     .cards {
       display: grid;
-      grid-template-columns: repeat(
-                auto-fit,
-                minmax(220px, 1fr)
-            );
-      gap: 20px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 35px;
+      align-items: stretch;
     }
 
     .card {
       background-color: white;
       border: 1px solid #d1d5db;
       border-radius: 12px;
-      padding: 25px;
+      padding: 30px;
       text-decoration: none;
       color: #1f2937;
       transition: 0.2s;
+
+      display: flex;
+      flex-direction: column;
+      min-height: 260px;
     }
 
     .card:hover {
@@ -131,16 +134,27 @@
     .card p {
       color: #64748b;
       line-height: 1.5;
+      flex-grow: 1;
     }
 
     .card-button {
       display: inline-block;
-      margin-top: 12px;
+      margin-top: 20px;
       background-color: #2563eb;
       color: white;
       padding: 10px 16px;
       border-radius: 6px;
       text-decoration: none;
+      text-align: center;
+      align-self: flex-start;
+    }
+
+    /* Mobilvenligt design */
+    @media(max-width: 900px) {
+      .cards {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 25px;
+      }
     }
 
     @media(max-width: 700px) {
@@ -154,6 +168,15 @@
 
       .content {
         padding: 20px;
+      }
+
+      .cards {
+        grid-template-columns: 1fr;
+        gap: 25px;
+      }
+
+      .card {
+        min-height: 230px;
       }
     }
   </style>
@@ -228,8 +251,8 @@
         </p>
 
         <span class="card-button">
-                    Åbn dashboard
-                </span>
+          Åbn dashboard
+        </span>
 
       </a>
 
@@ -243,8 +266,8 @@
         </p>
 
         <span class="card-button">
-                    Se projekter
-                </span>
+          Se projekter
+        </span>
 
       </a>
 
@@ -258,8 +281,8 @@
         </p>
 
         <span class="card-button">
-                    Åbn planlægning
-                </span>
+          Åbn planlægning
+        </span>
 
       </a>
 
