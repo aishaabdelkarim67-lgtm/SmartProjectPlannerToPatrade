@@ -99,10 +99,10 @@
       margin-bottom: 25px;
     }
 
-    /* De tre kasser */
+    /* De fire kasser */
     .cards {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(2, 1fr);
       gap: 35px;
       align-items: stretch;
     }
@@ -186,6 +186,7 @@
 
 <div class="layout">
 
+  <!-- SIDEMENU -->
   <aside class="sidebar">
 
     <h2>Patrade</h2>
@@ -207,19 +208,27 @@
       Planlægning
     </a>
 
+    <a th:href="@{/employees}">
+      Medarbejdere
+    </a>
+
   </aside>
 
+  <!-- HOVEDINDHOLD -->
   <main class="content">
 
     <div class="header">
+
       <h1>Velkommen til Smart Project Planner</h1>
 
       <p class="welcome-text">
         Administrer dine projekter, opgaver og medarbejdere
         ét samlet sted.
       </p>
+
     </div>
 
+    <!-- VELKOMSTKORT -->
     <div class="welcome-card">
 
       <h2>Smart Project Planner</h2>
@@ -232,6 +241,11 @@
       </p>
 
       <p>
+        Du kan også se dine medarbejdere og tildele
+        dem til forskellige opgaver i projekterne.
+      </p>
+
+      <p>
         Vælg en af mulighederne nedenfor for at komme i gang.
       </p>
 
@@ -239,8 +253,10 @@
 
     <h2 class="section-title">Hvad vil du arbejde med?</h2>
 
+    <!-- DE FIRE KASSER -->
     <div class="cards">
 
+      <!-- DASHBOARD -->
       <a th:href="@{/dashboard}" class="card">
 
         <h3>Dashboard</h3>
@@ -256,6 +272,7 @@
 
       </a>
 
+      <!-- PROJEKTER -->
       <a th:href="@{/projects}" class="card">
 
         <h3>Projekter</h3>
@@ -271,6 +288,7 @@
 
       </a>
 
+      <!-- PLANLÆGNING -->
       <a th:href="@{/planning}" class="card">
 
         <h3>Planlægning</h3>
@@ -282,6 +300,23 @@
 
         <span class="card-button">
           Åbn planlægning
+        </span>
+
+      </a>
+
+      <!-- MEDARBEJDERE -->
+      <a th:href="@{/employees}" class="card">
+
+        <h3>Medarbejdere</h3>
+
+        <p>
+          Se alle medarbejdere, få overblik over
+          deres opgaver og administrer medarbejdernes
+          tildelinger og arbejdstimer.
+        </p>
+
+        <span class="card-button">
+          Se medarbejdere
         </span>
 
       </a>
